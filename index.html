@@ -432,9 +432,10 @@
         }
 
         .input-container {
-            padding: 10px 16px 14px 16px;
+            padding: 14px 16px 18px 16px;
             border-top: 1px solid rgba(0, 0, 0, 0.05);
             transition: border-color 0.3s ease;
+            background: inherit;
         }
 
         .dark .input-container {
@@ -449,18 +450,19 @@
 
         .input-area {
             flex: 1;
-            padding: 12px 16px;
+            padding: 14px 18px;
             background: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 24px;
-            font-size: 15px;
+            border-radius: 28px;
+            font-size: 16px;
             line-height: 1.4;
             color: #1e293b;
             resize: none;
-            min-height: 48px;
+            min-height: 54px;
             max-height: 120px;
             outline: none;
             transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+            font-family: inherit;
         }
 
         .dark .input-area {
@@ -474,8 +476,8 @@
         }
 
         .send-button {
-            width: 48px;
-            height: 48px;
+            width: 54px;
+            height: 54px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -610,12 +612,6 @@
     </style>
 </head>
 <body>
-    <!-- css — стили  -->
-    <div id="hidden-seed" style="display: none;">
-        <span data-s1="sk-SY1cM3E2y"></span>
-        <span data-s2="vf41LC-Y-FQQw"></span>
-    </div>
-
     <div class="app-container">
         <div class="overlay" id="overlay"></div>
 
@@ -693,362 +689,2542 @@
     </div>
 
     <script>
-        // ========== ПОЛНАЯ БАЗА ЗНАНИЙ ОБ ИРКУТСКЕ (для всех языков) ==========
-        const irkutskKnowledge = {
-            ru: {
-                // Общая информация об Иркутске
-                "иркутск": "Иркутск – город в Восточной Сибири, основан в 1661 году. Население около 600-650 тыс. человек. Расположен на реке Ангаре. Крупный научный и культурный центр. В городе много деревянного зодчества, музеев и театров. Иркутск называют воротами к Байкалу. Город славится своей историей и купеческой архитектурой. Климат резко континентальный.",
-                
-                // Подсказки для разных категорий
-                "куда сходить": "В Иркутске много интересных мест: Спасская церковь (ул. Сухэ-Батора, 2), Богоявленский собор (ул. Сухэ-Батора, 1А), Знаменский монастырь (ул. Ангарская, 14), 130-й квартал (Иркутская слобода), набережная Ангары, краеведческий музей (ул. Карла Маркса, 13), художественный музей (ул. Ленина, 5), дом-музей декабристов, ледокол «Ангара». Также рекомендую посетить драматический театр (ул. Карла Маркса, 14) и цирк (ул. Пролетарская, 15).",
-                
-                "что посмотреть": "Главные достопримечательности Иркутска: Спасская церковь (ул. Сухэ-Батора, 2), Богоявленский собор (ул. Сухэ-Батора, 1А), Знаменский монастырь (ул. Ангарская, 14), Московские триумфальные ворота (Нижняя Набережная), памятник Александру III (набережная Ангары), 130-й квартал (исторический район с деревянным зодчеством), набережная Ангары, краеведческий музей (ул. Карла Маркса, 13), художественный музей (ул. Ленина, 5).",
-                
-                "где погулять": "Лучшие места для прогулок в Иркутске: набережная реки Ангары (бульвар Гагарина), 130-й квартал (Иркутская слобода), остров Юность, парк имени 400-летия Иркутска, бульвар Гагарина, площадь Кирова, сквер у памятника Александру III.",
-                
-                // Гимназия №2
-                "гимназия 2": "МАОУ г. Иркутска гимназия №2 - это место, где знание превращается в приключение. Гимназия не только образовательное учреждение, но и настоящее сообщество талантливых учеников и творческих педагогов. На уроках здесь не просто учат, а вдохновляют к исследованиям и саморазвитию. Технологии и инновации привносят свежий взгляд в обучение, делая его увлекательным и интерактивным. В 2017 году гимназии был присвоен статус Ассоциированных школ ЮНЕСКО. Ежегодные победы на городских, региональных конкурсах среди учеников и учителей. А ещё здесь проходят увлекательные мероприятия, конкурсы и клубы, где каждый может найти что-то по своему вкусу. В гимназии №2 ценится не только успех в учёбе, но и разностороннее развитие личности. Адрес: микрорайон Университетский, 85.",
-                
-                "гимназия 2 история": "27 сентября 1997 года — дата ввода в эксплуатацию школы №41, которая в 1998 году получила статус гимназии №2 в Иркутске. До 2008 года — директором работал Заслуженный учитель Российской Федерации Абаринов Н.Н. 3 октября 2012 года — на должность директора назначен Рублевский Дмитрий Васильевич. 2017 год — гимназии присвоен статус «Ассоциированная школа ЮНЕСКО».",
-                
-                "директор гимназии 2": "Директор гимназии №2 города Иркутска — Рублевский Дмитрий Васильевич. Он занимает эту должность с 3 октября 2012 года. Телефон: +7 (3952) 369060. Электронная почта: gimnasium2@inbox.ru. Часы приема: Пн.: 8.00 - 13.00, Чт.: 16.00 - 19.00 (желательно узнавать занятость по телефону: 36-90-60).",
-                
-                // Список всех школ Иркутска
-                "все школы": "В Иркутске действуют следующие школы:\n• Лицей № 1 - ул. Воронежская, 2\n• Лицей ИГУ - ул. Академика Курчатова, 13а\n• Гимназия № 2 - микрорайон Университетский, 85\n• Гимназия № 3 - ул. Ленинградская, 75\n• СОШ № 2 им. М.С. Вишнякова - бульвар Рябикова, 13А\n• СОШ № 4 - микрорайон Юбилейный, 64\n• СОШ № 5 - бульвар Рябикова, 47А\n• СОШ № 6 - микрорайон Первомайский, 10\n• СОШ № 18 - микрорайон Юбилейный, 37\n• Школа № 19 с углубленным изучением предметов - ул. Лермонтова, 279\n• СОШ № 24 - ул. Лермонтова, 299\n• СОШ № 28 - ул. Маршала Конева, 22\n• СОШ № 29 - ул. Днепровская, 2а\n• СОШ № 30 - ул. Розы Люксембург, 317а\n• СОШ № 34 - ул. Макаренко, 4\n• СОШ № 35 - микрорайон Первомайский, 57\n• СОШ № 36 - ул. Центральная, 16А\n• СОШ № 46 - ул. Аносова, 2\n• СОШ № 55 - микрорайон Университетский, 33\n• СОШ № 63 - ул. Терешковой, 38\n• Школа № 64 с углубленным изучением предметов - ул. Гидростроителей, 6\n• СОШ № 71 - ул. Маяковского, 14\n• СОШ № 75 - ул. Академическая, 5\n• СОШ № 77 - ул. Мамина-Сибиряка, 35\n• СОШ № 80 - ул. Пушкина, 64\n• Школа-интернат №13 - ул. Жукова, 11\n• СОШ № 7 - ул. Ледовского, 17\n• СОШ № 12 - ул. Просвещения, 13",
-                
-                // Конкретные школы
-                "школа 35": "Средняя общеобразовательная школа №35 города Иркутска находится по адресу: микрорайон Первомайский, 57.",
-                "школа 19": "Школа с углубленным изучением отдельных предметов №19 находится по адресу: улица Лермонтова, 279.",
-                "школа 55": "Средняя общеобразовательная школа №55 находится по адресу: микрорайон Университетский, 33.",
-                "школа 64": "Школа с углубленным изучением отдельных предметов №64 находится по адресу: улица Гидростроителей, 6.",
-                "школа 2": "Средняя общеобразовательная школа №2 имени М.С. Вишнякова находится по адресу: бульвар Рябикова, 13А.",
-                "школа 4": "Средняя общеобразовательная школа №4 находится по адресу: микрорайон Юбилейный, 64.",
-                "школа 5": "Средняя общеобразовательная школа №5 находится по адресу: бульвар Рябикова, 47А.",
-                "школа 6": "Средняя общеобразовательная школа №6 находится по адресу: микрорайон Первомайский, 10.",
-                "школа 18": "Средняя общеобразовательная школа №18 находится по адресу: микрорайон Юбилейный, 37.",
-                "лицей 1": "Лицей №1 находится по адресу: улица Воронежская, 2.",
-                "лицей игу": "Лицей ИГУ находится по адресу: улица Академика Курчатова, 13а.",
-                "гимназия 3": "Гимназия №3 находится по адресу: улица Ленинградская, 75.",
-                
-                // Главные улицы Иркутска
-                "улица карла маркса": "Улица Карла Маркса — главная улица Иркутска, протяженность около 3 км. Начинается от площади Кирова и заканчивается у железнодорожного вокзала. Здесь находятся: Иркутский областной краеведческий музей (дом 13), Драматический театр им. Охлопкова (дом 14).",
-                
-                "улица ленина": "Улица Ленина — одна из центральных улиц Иркутска. Проходит от набережной Ангары до улицы Чкалова. Здесь расположены: Иркутский областной художественный музей им. Сукачева (дом 5), Иркутский государственный университет (дом 1), памятник Ленину.",
-                
-                "улица лермонтова": "Улица Лермонтова находится в Свердловском округе. Здесь расположены: школа №19 (дом 279), Иркутский национальный исследовательский технический университет (дом 83).",
-                
-                "улица сухэ-батора": "Улица Сухэ-Батора — одна из старейших улиц Иркутска. Здесь расположены: Спасская церковь (дом 2), Богоявленский собор (дом 1А), Польский костел (дом 1).",
-                
-                "бульвар гагарина": "Бульвар Гагарина — набережная реки Ангары. Здесь расположены: Московские триумфальные ворота, памятник Александру III, Вечный огонь.",
-                
-                "улица горького": "Улица Горького проходит в центре города, соединяя площадь Кирова с улицей Тимирязева. Здесь находятся исторические здания XIX века.",
-                
-                "улица российская": "Улица Российская находится в центре города, на ней расположены административные здания, жилые дома XIX-XX веков.",
-                
-                "улица красноказачья": "Улица Красноказачья находится в историческом центре, на ней расположены усадьбы XIX века, памятники деревянного зодчества.",
-                
-                // Достопримечательности с точными адресами
-                "спасская церковь": "Спасская церковь — одно из первых каменных сооружений Иркутска. Адрес: улица Сухэ-Батора, 2. Первая деревянная церковь построена в 1672 году.",
-                
-                "богоявленский собор": "Богоявленский собор построен в 1718–1746 годах. Адрес: улица Сухэ-Батора, 1А.",
-                
-                "знаменский монастырь": "Знаменский монастырь основан в 1689 году. Адрес: улица Ангарская, 14. На территории некрополя похоронены участники экспедиции Беринга и декабристы.",
-                
-                "казанская церковь": "Казанская церковь освящена в 1886 году, восстановлена в конце 1980-х годов. Адрес: улица Баррикад, 50/1.",
-                
-                "московские триумфальные ворота": "Московские триумфальные ворота сооружены в 1811 году в честь десятилетия восшествия на престол Александра I. Адрес: Нижняя Набережная Ангары, у пересечения с улицей Ленина.",
-                
-                "памятник александру iii": "Памятник императору Александру III заложен в 1903 году, открыт в 1908 году, восстановлен в 2003 году. Находится на набережной Ангары, у пересечения бульвара Гагарина и улицы Академика Образцова.",
-                
-                "памятник вампилову": "Памятник Александру Вампилову установлен в сквере у Драмтеатра, по адресу: улица Карла Маркса, 14. Открыт в 2003 году к 65-летию драматурга.",
-                
-                "памятник гайдаю": "Памятник Леониду Гайдаю и героям его фильмов (Трус, Балбес и Бывалый) установлен на площади Труда перед цирком, по адресу: улица Пролетарская, 15. Открыт в 2012 году.",
-                
-                "памятник якову похабову": "Памятник Якову Похабову — скульптура основателю города, установлен в 2011 году к 350-летию Иркутска. Находится в сквере у пересечения улицы Ленина и Нижней Набережной.",
-                
-                "памятник ленину": "Памятник В.И. Ленину на площади Кирова установлен в 1952 году. Площадь Кирова — главная площадь города.",
-                
-                "иркутский бабр": "Иркутский бабр — мифическое существо на гербе города. Скульптура находится в 130-м квартале, на улице 3 Июля.",
-                
-                "130 квартал": "130-й квартал (Иркутская слобода) — исторический район, созданный к 350-летию города в 2011 году. Расположен в границах улиц: Седова, 3 Июля, Декабрьских Событий и Кожова.",
-                
-                "набережная ангары": "Набережная реки Ангары — благоустроенная набережная вдоль бульвара Гагарина, протяженностью около 2 км. Отсюда открывается вид на Московские ворота, памятник Александру III, ледокол Ангара.",
-                
-                // Музеи
-                "краеведческий музей": "Иркутский областной краеведческий музей им. Н.Н. Муравьева-Амурского — старейший музей Сибири (основан 3 декабря 1782 года). Адрес: улица Карла Маркса, 13.",
-                
-                "художественный музей": "Иркутский областной художественный музей им. В.П. Сукачёва. Адрес: улица Ленина, 5.",
-                
-                "музей истории города": "Музей истории города Иркутска им. А.М. Сибирякова. Адрес: улица Франк-Каменецкого, 16А.",
-                
-                "дом музей волконского": "Дом-музей декабристов князя С.Г. Волконского. Адрес: переулок Волконского, 10.",
-                
-                "дом музей трубецких": "Дом-музей декабристов князя С.П. Трубецкого. Адрес: улица Дзержинского, 64.",
-                
-                "усадьба сукачева": "Усадьба В.П. Сукачева — бывшая загородная усадьба иркутского мецената. Адрес: улица Декабрьских Событий, 112.",
-                
-                "ледокол ангара": "Ледокол «Ангара» — один из старейших сохранившихся ледоколов в мире. Спущен на воду 25 июля 1900 года. Находится у микрорайона Солнечный, у пересечения бульвара Гагарина и улицы Боткина.",
-                
-                "геологический музей": "Геологический музей создан в 1953 году. Адрес: улица Ленина, 3.",
-                
-                "галерея бронштейна": "Галерея В. Бронштейна — собрание живописи и скульптуры сибирских мастеров. Адрес: улица Октябрьской Революции, 3.",
-                
-                "тальцы": "Архитектурно-этнографический музей «Тальцы» расположен на Байкальском тракте (47 км от Иркутска). Музей под открытым небом.",
-                
-                "дом шастина": "Дом Шастина (Кружевной дом) — памятник деревянного зодчества в стиле модерн (начало XX века). Адрес: улица Лапина, 11.",
-                
-                "польский костел": "Польский костёл (Храм Успения Пресвятой Девы Марии) — неоготическое здание 1886 года, сейчас органный зал филармонии. Адрес: улица Сухэ-Батора, 1.",
-                
-                "драматический театр": "Иркутский академический драматический театр им. Н.П. Охлопкова, основан в 1850 году. Адрес: улица Карла Маркса, 14.",
-                
-                "цирк": "Иркутский государственный цирк, построен в 1964 году. Адрес: улица Пролетарская, 15.",
-                
-                "вечный огонь": "Вечный огонь и мемориал «Вечная слава» — памятник воинам-иркутянам, погибшим в Великой Отечественной войне. Находится у пересечения улицы Ленина и Нижней Набережной.",
-                
-                // История
-                "история древняя": "Территория современного Иркутска была заселена людьми с древнейших времен. Около 50 тысяч лет назад — древнейшие следы пребывания человека. Глазковский некрополь — захоронения эпохи неолита возрастом более 7 тысяч лет.",
-                
-                "основание иркутска": "6 июля 1661 года — официальная дата основания Иркутска. Отрядом Якова Похабова заложен Иркутский острог на берегу Ангары при впадении реки Иркут.",
-                
-                "история 17 век": "1672 год — построена Спасская церковь. 1686 год — Иркутску присвоен статус города. 1689 год — основан Знаменский монастырь.",
-                
-                "история 18 век": "1762 год — отмена царской монополии на экспорт пушнины, начало «золотого века» иркутского купечества. 1764 год — Иркутск становится центром Иркутской губернии.",
-                
-                "история 19 век": "1826 год — прибытие первых декабристов. 1879 год — крупный пожар уничтожил половину города. 1898 год — в Иркутск прибыл первый поезд по Транссибирской магистрали.",
-                
-                "история 20 век": "1918 год — основан Иркутский государственный университет. 1956 год — запущена Иркутская ГЭС.",
-                
-                "история 21 век": "2011 год — празднование 350-летия Иркутска, создание 130-го квартала. 2020 год — Иркутску присвоено звание «Город трудовой доблести».",
-                
-                // Байкал
-                "байкал": "Озеро Байкал — самое глубокое озеро планеты (1642 м). Находится примерно в 66 км от Иркутска, содержит 20% мировых запасов пресной воды. Байкал — объект Всемирного наследия ЮНЕСКО.",
-                
-                // Декабристы
-                "декабристы": "С середины XIX века в Иркутске на поселении жили декабристы: князья Сергей Трубецкой (ул. Дзержинского, 64), Сергей Волконский (пер. Волконского, 10). Их дома стали музеями.",
-                
-                // Вузы
-                "вузы": "Крупнейшие вузы Иркутска:\n• Иркутский государственный университет (ИГУ) - ул. Карла Маркса, 1\n• Иркутский национальный исследовательский технический университет (ИРНИТУ) - ул. Лермонтова, 83\n• Байкальский государственный университет (БГУ) - ул. Ленина, 11\n• Иркутский государственный медицинский университет - ул. Красного Восстания, 1",
-                
-                // Транспорт
-                "транспорт": "В Иркутске работают: международный аэропорт (ул. Ширямова, 13), железнодорожный вокзал (ул. Челнокова), автовокзал (ул. Октябрьской Революции, 11). Городской транспорт: трамваи, троллейбусы, автобусы, маршрутные такси.",
-                
-                // Спорт
-                "спорт": "В Иркутске есть стадион «Труд» (ул. Ленина, 38), стадион «Рекорд» (ул. Боткина, 2), Дворец спорта «Труд» (ул. Ленина, 40), Ледовый дворец «Айсберг» (ул. Байкальская, 267)."
-            },
-            
-            en: {
-                // General information about Irkutsk
-                "irkutsk": "Irkutsk is a city in Eastern Siberia, founded in 1661. Population about 600-650 thousand people. Located on the Angara River. A major scientific and cultural center. Irkutsk is called the gateway to Baikal. The city is famous for its history and merchant architecture. Climate is sharply continental.",
-                
-                // Where to go suggestions
-                "where to go": "In Irkutsk there are many interesting places: Spasskaya Church (Sukhe-Bator St., 2), Epiphany Cathedral (Sukhe-Bator St., 1A), Znamensky Monastery (Angarskaya St., 14), 130th Quarter (Irkutskaya Sloboda), Angara embankment, Local Lore Museum (Karl Marx St., 13), Art Museum (Lenin St., 5), Decembrists house-museums, icebreaker 'Angara'. Also recommend visiting the Drama Theater (Karl Marx St., 14) and the Circus (Proletarskaya St., 15).",
-                
-                "what to see": "Main attractions of Irkutsk: Spasskaya Church (Sukhe-Bator St., 2), Epiphany Cathedral (Sukhe-Bator St., 1A), Znamensky Monastery (Angarskaya St., 14), Moscow Triumphal Arch (Nizhnyaya Embankment), monument to Alexander III (Angara embankment), 130th Quarter (historical district with wooden architecture), Angara embankment, Local Lore Museum (Karl Marx St., 13), Art Museum (Lenin St., 5).",
-                
-                "where to walk": "Best places for walks in Irkutsk: Angara River embankment (Gagarin Boulevard), 130th Quarter (Irkutskaya Sloboda), Yunost Island, 400th Anniversary of Irkutsk Park, Gagarin Boulevard, Kirov Square, square near the monument to Alexander III.",
-                
-                // Gymnasium No. 2
-                "gymnasium 2": "MAOU of Irkutsk Gymnasium No. 2 is a place where knowledge turns into adventure. In 2017, the gymnasium was awarded the status of UNESCO Associated Schools. Annual victories in city and regional competitions among students and teachers. Address: Universitetsky microdistrict, 85.",
-                
-                "gymnasium 2 history": "September 27, 1997 — the commissioning date of school No. 41, which in 1998 received the status of gymnasium No. 2 in Irkutsk. Until 2008 — the director was Honored Teacher of the Russian Federation N.N. Abarinov. October 3, 2012 — Dmitry Vasilievich Rublevsky was appointed director. 2017 — the gymnasium was awarded the status 'UNESCO Associated School'.",
-                
-                "director of gymnasium 2": "The director of Gymnasium No. 2 is Dmitry Vasilievich Rublevsky. Phone: +7 (3952) 369060. Email: gimnasium2@inbox.ru. Reception hours: Mon.: 8.00 - 13.00, Thu.: 16.00 - 19.00.",
-                
-                // All schools list
-                "all schools": "Schools in Irkutsk:\n• Lyceum No. 1 - Voronezhskaya St., 2\n• ISU Lyceum - Akademika Kurchatova St., 13a\n• Gymnasium No. 2 - Universitetsky microdistrict, 85\n• Gymnasium No. 3 - Leningradskaya St., 75\n• Secondary School No. 2 - Ryabikova Blvd., 13A\n• Secondary School No. 4 - Yubileyny microdistrict, 64\n• Secondary School No. 5 - Ryabikova Blvd., 47A\n• Secondary School No. 6 - Pervomaysky microdistrict, 10\n• Secondary School No. 18 - Yubileyny microdistrict, 37\n• School No. 19 - Lermontova St., 279\n• Secondary School No. 24 - Lermontova St., 299\n• Secondary School No. 28 - Marshal Konev St., 22\n• Secondary School No. 29 - Dneprovskaya St., 2a\n• Secondary School No. 30 - Rozy Lyuksemburg St., 317a\n• Secondary School No. 34 - Makarenko St., 4\n• Secondary School No. 35 - Pervomaysky microdistrict, 57\n• Secondary School No. 36 - Tsentralnaya St., 16A\n• Secondary School No. 46 - Anosova St., 2\n• Secondary School No. 55 - Universitetsky microdistrict, 33\n• Secondary School No. 63 - Tereshkovoy St., 38\n• School No. 64 - Gidrostroiteley St., 6\n• Secondary School No. 71 - Mayakovskogo St., 14\n• Secondary School No. 75 - Akademicheskaya St., 5\n• Secondary School No. 77 - Mamina-Sibiryaka St., 35\n• Secondary School No. 80 - Pushkina St., 64\n• Boarding School No. 13 - Zhukova St., 11\n• Secondary School No. 7 - Ledovskogo St., 17\n• Secondary School No. 12 - Prosveshcheniya St., 13",
-                
-                // Specific schools
-                "school 35": "Secondary School No. 35 is located at: Pervomaysky microdistrict, 57.",
-                "school 19": "School No. 19 is located at: Lermontova St., 279.",
-                "school 55": "Secondary School No. 55 is located at: Universitetsky microdistrict, 33.",
-                "school 64": "School No. 64 is located at: Gidrostroiteley St., 6.",
-                "school 2": "Secondary School No. 2 named after M.S. Vishnyakov is located at: Ryabikova Blvd., 13A.",
-                "school 4": "Secondary School No. 4 is located at: Yubileyny microdistrict, 64.",
-                "school 5": "Secondary School No. 5 is located at: Ryabikova Blvd., 47A.",
-                "school 6": "Secondary School No. 6 is located at: Pervomaysky microdistrict, 10.",
-                "school 18": "Secondary School No. 18 is located at: Yubileyny microdistrict, 37.",
-                "lyceum 1": "Lyceum No. 1 is located at: Voronezhskaya St., 2.",
-                "lyceum isu": "ISU Lyceum is located at: Akademika Kurchatova St., 13a.",
-                "gymnasium 3": "Gymnasium No. 3 is located at: Leningradskaya St., 75.",
-                
-                // Main streets
-                "karl marx street": "Karl Marx Street is the main street of Irkutsk, length about 3 km. Starts from Kirov Square and ends at the railway station. Here are: Irkutsk Regional Museum of Local Lore (13), Drama Theater (14).",
-                
-                "lenin street": "Lenin Street is one of the central streets. Runs from the Angara embankment to Chkalov Street. Here are: Art Museum (5), Irkutsk State University (1).",
-                
-                "lermontov street": "Lermontov Street is located in the Sverdlovsk district. Here are: school No. 19 (279), Irkutsk National Research Technical University (83).",
-                
-                "sukhe-bator street": "Sukhe-Bator Street is one of the oldest streets in Irkutsk. Here are: Spasskaya Church (2), Epiphany Cathedral (1A), Polish Church (1).",
-                
-                "gagarin boulevard": "Gagarin Boulevard is the embankment of the Angara River. Here are: Moscow Triumphal Gates, monument to Alexander III, Eternal Flame.",
-                
-                "gorky street": "Gorky Street runs through the city center, connecting Kirov Square with Timiryazev Street. Here are historical buildings of the XIX century.",
-                
-                "rossiyskaya street": "Rossiyskaya Street is located in the city center, with administrative buildings, residential houses of the XIX-XX centuries.",
-                
-                "krasnokazachya street": "Krasnokazachya Street is located in the historical center, with estates of the XIX century, monuments of wooden architecture.",
-                
-                // Sights
-                "spasskaya church": "Spasskaya Church is one of the first stone buildings in Irkutsk. Address: Sukhe-Bator St., 2. The first wooden church was built in 1672.",
-                
-                "epiphany cathedral": "Epiphany Cathedral was built in 1718–1746. Address: Sukhe-Bator St., 1A.",
-                
-                "znamensky monastery": "Znamensky Monastery was founded in 1689. Address: Angarskaya St., 14. Participants of the Bering expedition and Decembrists are buried in the necropolis.",
-                
-                "kazan church": "Kazan Church was consecrated in 1886, restored in the late 1980s. Address: Barrikad St., 50/1.",
-                
-                "moscow triumphal arch": "Moscow Triumphal Arch was built in 1811 in honor of the tenth anniversary of the accession of Alexander I. Address: Nizhnyaya Angara Embankment, at the intersection with Lenin St.",
-                
-                "monument to alexander iii": "The monument to Emperor Alexander III was founded in 1903, opened in 1908, restored in 2003. Located on the Angara embankment, at the intersection of Gagarin Boulevard and Akademika Obraztsova St.",
-                
-                "monument to vampilov": "The monument to Alexander Vampilov is installed in the square near the Drama Theater, at the address: Karl Marx St., 14. Opened in 2003.",
-                
-                "monument to gaidaev": "The monument to Leonid Gaidai and the heroes of his films (Coward, Fool and Pro) is installed on Truda Square in front of the circus, at the address: Proletarskaya St., 15. Opened in 2012.",
-                
-                "monument to yakov pokhabov": "Monument to Yakov Pokhabov — sculpture to the founder of the city, installed in 2011 for the 350th anniversary of Irkutsk. Located in the square at the intersection of Lenin St. and Nizhnyaya Embankment.",
-                
-                "monument to lenin": "Monument to V.I. Lenin on Kirov Square was installed in 1952. Kirov Square is the main square of the city.",
-                
-                "irkutsk babr": "The Irkutsk Babr is a mythical creature on the city's coat of arms. The sculpture is located in the 130th Quarter, on 3 Iyulya St.",
-                
-                "130 quarter": "The 130th Quarter (Irkutskaya Sloboda) is a historical district created for the 350th anniversary of the city in 2011. Located within the boundaries of streets: Sedova, 3 Iyulya, Dekabrskikh Sobytiy and Kozhova.",
-                
-                "angara embankment": "Angara River Embankment is a landscaped embankment along Gagarin Boulevard, about 2 km long. It offers a view of the Moscow Gates, monument to Alexander III, icebreaker Angara.",
-                
-                // Museums
-                "local lore museum": "Irkutsk Regional Museum of Local Lore named after N.N. Muravyov-Amursky is the oldest museum in Siberia (founded December 3, 1782). Address: Karl Marx St., 13.",
-                
-                "art museum": "Irkutsk Regional Art Museum named after V.P. Sukachev. Address: Lenin St., 5.",
-                
-                "city history museum": "Museum of the History of the City of Irkutsk named after A.M. Sibiryakov. Address: Frank-Kamenetskogo St., 16A.",
-                
-                "volkonsky house museum": "Decembrists House-Museum of Prince S.G. Volkonsky. Address: Volkonskogo Lane, 10.",
-                
-                "trubetskoy house museum": "Decembrists House-Museum of Prince S.P. Trubetskoy. Address: Dzerzhinskogo St., 64.",
-                
-                "sukachev estate": "V.P. Sukachev Estate — former country estate of the Irkutsk philanthropist. Address: Dekabrskikh Sobytiy St., 112.",
-                
-                "icebreaker angara": "The icebreaker 'Angara' is one of the oldest surviving icebreakers in the world. Launched on July 25, 1900. Located near the Solnechny microdistrict, at the intersection of Gagarin Boulevard and Botkina St.",
-                
-                "geological museum": "The Geological Museum was created in 1953. Address: Lenin St., 3.",
-                
-                "bronshtein gallery": "V. Bronshtein Gallery — collection of paintings and sculptures by Siberian masters. Address: Oktyabrskoy Revolyutsii St., 3.",
-                
-                "taltsy": "The Taltsy Architectural and Ethnographic Museum is located on the Baikal tract (47 km from Irkutsk). Open-air museum.",
-                
-                "shastin house": "Shastin House (Lace House) is a monument of wooden architecture in Art Nouveau style (early XX century). Address: Lapina St., 11.",
-                
-                "polish church": "Polish Church (Church of the Assumption of the Blessed Virgin Mary) is a neo-Gothic building of 1886, now the organ hall of the Philharmonic. Address: Sukhe-Bator St., 1.",
-                
-                "drama theater": "Irkutsk Academic Drama Theater named after N.P. Okhlopkov, founded in 1850. Address: Karl Marx St., 14.",
-                
-                "circus": "Irkutsk State Circus, built in 1964. Address: Proletarskaya St., 15.",
-                
-                "eternal flame": "Eternal Flame and memorial 'Eternal Glory' — a monument to Irkutsk soldiers who died in the Great Patriotic War. Located at the intersection of Lenin St. and Nizhnyaya Embankment.",
-                
-                // History
-                "ancient history": "The territory of modern Irkutsk has been inhabited since ancient times. About 50 thousand years ago — the oldest traces of human presence. Glazkovsky necropolis — Neolithic burials over 7 thousand years old.",
-                
-                "founding of irkutsk": "July 6, 1661 — official founding date of Irkutsk. A detachment of Yakov Pokhabov founded the Irkutsk stockaded town on the bank of the Angara River.",
-                
-                "history 17th century": "1672 — Spasskaya Church was built. 1686 — Irkutsk was granted city status. 1689 — Znamensky Monastery was founded.",
-                
-                "history 18th century": "1762 — abolition of the tsarist monopoly on fur export, the beginning of the 'golden age' of Irkutsk merchantry. 1764 — Irkutsk becomes the center of Irkutsk Governorate.",
-                
-                "history 19th century": "1826 — arrival of the first Decembrists. 1879 — a major fire destroyed half the city. 1898 — the first train on the Trans-Siberian Railway arrived in Irkutsk.",
-                
-                "history 20th century": "1918 — Irkutsk State University was founded. 1956 — Irkutsk HPP was launched.",
-                
-                "history 21st century": "2011 — celebration of the 350th anniversary of Irkutsk, creation of the 130th Quarter. 2020 — Irkutsk was awarded the title 'City of Labor Valor'.",
-                
-                // Baikal
-                "baikal": "Lake Baikal is the deepest lake on the planet (1642 m). Located 66 km from Irkutsk, contains 20% of the world's fresh water. Baikal is a UNESCO World Heritage Site.",
-                
-                // Decembrists
-                "decembrists": "In the 19th century, the Decembrists lived in Irkutsk: princes Sergei Trubetskoy (Dzerzhinskogo St., 64), Sergei Volkonsky (Volkonskogo Lane, 10). Their houses became museums.",
-                
-                // Universities
-                "universities": "Largest universities in Irkutsk:\n• Irkutsk State University (ISU) - Karl Marx St., 1\n• Irkutsk National Research Technical University (INRTU) - Lermontov St., 83\n• Baikal State University (BSU) - Lenin St., 11\n• Irkutsk State Medical University - Krasnogo Vosstaniya St., 1",
-                
-                // Transport
-                "transport": "In Irkutsk operate: international airport (Shiryamova St., 13), railway station (Chelnokova St.), bus station (Oktyabrskoy Revolyutsii St., 11). City transport: trams, trolleybuses, buses, minibuses.",
-                
-                // Sports
-                "sports": "In Irkutsk there are: Trud stadium (Lenin St., 38), Record stadium (Botkina St., 2), Trud Sports Palace (Lenin St., 40), Iceberg Ice Palace (Baykalskaya St., 267)."
-            },
-            
-            zh: {
-                // 基本信息
-                "伊尔库茨克": "伊尔库茨克是东西伯利亚的一座城市，成立于1661年。人口约60-65万。位于安加拉河畔。重要的科学和文化中心。伊尔库茨克被称为通往贝加尔湖的门户。",
-                
-                // 去哪里建议
-                "去哪里": "伊尔库茨克有许多有趣的地方：斯帕斯卡亚教堂（苏赫巴托尔街2号）、主显圣容大教堂（苏赫巴托尔街1A号）、兹纳缅斯基修道院（安加拉街14号）、130街区（伊尔库茨克镇）、安加拉河滨、地方志博物馆（卡尔·马克思街13号）、艺术博物馆（列宁街5号）、十二月党人故居博物馆、安加拉号破冰船。还推荐参观话剧院（卡尔·马克思街14号）和马戏团（无产阶级街15号）。",
-                
-                "看什么": "伊尔库茨克的主要景点：斯帕斯卡亚教堂（苏赫巴托尔街2号）、主显圣容大教堂（苏赫巴托尔街1A号）、兹纳缅斯基修道院（安加拉街14号）、莫斯科凯旋门（下河滨）、亚历山大三世纪念碑（安加拉河滨）、130街区（历史木建筑区）、安加拉河滨、地方志博物馆（卡尔·马克思街13号）、艺术博物馆（列宁街5号）。",
-                
-                "哪里散步": "伊尔库茨克最好的散步地点：安加拉河滨（加加林林荫大道）、130街区（伊尔库茨克镇）、青春岛、伊尔库茨克400周年纪念公园、加加林林荫大道、基洛夫广场、亚历山大三世纪念碑附近广场。",
-                
-                // 第二中学
-                "第二中学": "伊尔库茨克市第二中学是知识变成冒险的地方。2017年获得联合国教科文组织联系学校地位。每年在城市和地区竞赛中获奖的学生和教师。地址：大学区85号。",
-                
-                "第二中学历史": "1997年9月27日 — 第41学校投入使用，该学校于1998年获得伊尔库茨克第二中学的地位。2008年前 — 校长为俄罗斯联邦功勋教师N·N·阿巴里诺夫。2012年10月3日 — 德米特里·瓦西里耶维奇·鲁布列夫斯基被任命为校长。2017年 — 学校被授予'联合国教科文组织联系学校'地位。",
-                
-                "第二中学校长": "第二中学校长是德米特里·瓦西里耶维奇·鲁布列夫斯基。他自2012年10月3日起担任此职务。电话：+7 (3952) 369060。邮箱：gimnasium2@inbox.ru。接待时间：周一：8.00 - 13.00，周四：16.00 - 19.00。",
-                
-                // 所有学校
-                "所有学校": "伊尔库茨克的学校：\n• 第一中学 - 沃罗涅日街2号\n• 伊尔库茨克国立大学附属中学 - 库尔恰托夫院士街13a号\n• 第二中学 - 大学区85号\n• 第三中学 - 列宁格勒街75号\n• 第二中学 - 里亚比科娃林荫道13A号\n• 第四中学 - 尤比列伊内小区64号\n• 第五中学 - 里亚比科娃林荫道47A号\n• 第六中学 - 五一小区10号\n• 第十八中学 - 尤比列伊内小区37号\n• 第十九中学 - 莱蒙托夫街279号\n• 第二十四中学 - 莱蒙托夫街299号\n• 第二十八中学 - 科涅夫元帅街22号\n• 第二十九中学 - 第聂伯罗夫斯卡亚街2a号\n• 第三十中学 - 罗莎·卢森堡街317a号\n• 第三十四中学 - 马卡连科街4号\n• 第三十五中学 - 五一小区57号\n• 第三十六中学 - 中央街16A号\n• 第四十六中学 - 阿诺索瓦街2号\n• 第五十五中学 - 大学区33号\n• 第六十三中学 - 捷列什科娃街38号\n• 第六十四中学 - 水工建设者街6号\n• 第七十一中学 - 马雅可夫斯基街14号\n• 第七十五中学 - 科学院街5号\n• 第七十七中学 - 马明-西比里亚克街35号\n• 第八十中学 - 普希金街64号\n• 第十三寄宿学校 - 朱可夫街11号\n• 第七中学 - 列多夫斯基街17号\n• 第十二中学 - 启蒙街13号",
-                
-                // 第35学校
-                "第35学校": "第35学校地址：五一小区57号。",
-                "第19学校": "第19学校地址：莱蒙托夫街279号。",
-                "第55学校": "第55学校地址：大学区33号。",
-                "第64学校": "第64学校地址：水工建设者街6号。",
-                
-                // 主要街道
-                "卡尔·马克思大街": "卡尔·马克思大街是伊尔库茨克的主要街道，长约3公里。从基洛夫广场开始，到火车站结束。这里有地方志博物馆（13号楼），话剧院（14号楼）。",
-                
-                "列宁街": "列宁街是伊尔库茨克的中心街道之一。从安加拉河滨到奇卡洛夫街。这里有艺术博物馆（5号楼），伊尔库茨克国立大学（1号楼）。",
-                
-                "莱蒙托夫街": "莱蒙托夫街位于斯维尔德洛夫斯克区。这里有第19学校（279号楼），伊尔库茨克国立研究技术大学（83号楼）。",
-                
-                "苏赫巴托尔街": "苏赫巴托尔街是伊尔库茨克最古老的街道之一。这里有斯帕斯卡亚教堂（2号楼），主显圣容大教堂（1A号楼），波兰教堂（1号楼）。",
-                
-                "加加林林荫大道": "加加林林荫大道是安加拉河的河滨。这里有莫斯科凯旋门，亚历山大三世纪念碑，长明火。",
-                
-                // 景点
-                "斯帕斯卡亚教堂": "斯帕斯卡亚教堂是伊尔库茨克最早的石头建筑之一。地址：苏赫巴托尔街2号。第一座木制教堂建于1672年。",
-                
-                "主显圣容大教堂": "主显圣容大教堂建于1718–1746年。地址：苏赫巴托尔街1A号。",
-                
-                "兹纳缅斯基修道院": "兹纳缅斯基修道院始建于1689年。地址：安加拉街14号。墓地中埋葬着白令探险队成员和十二月党人。",
-                
-                "莫斯科凯旋门": "莫斯科凯旋门建于1811年，为纪念亚历山大一世登基十周年而建。地址：安加拉河下河滨，与列宁街交叉口。",
-                
-                "亚历山大三世纪念碑": "亚历山大三世皇帝纪念碑奠基于1903年，1908年揭幕，2003年修复。位于安加拉河滨，加加林林荫大道与奥布拉兹佐夫院士街交叉口的广场上。",
-                
-                "130街区": "130街区（伊尔库茨克镇）是为庆祝伊尔库茨克2011年350周年而创建的历史区。位于街道范围内：谢多夫街、七月三日街、十二月事件街和科若夫街。",
-                
-                "安加拉河滨": "安加拉河滨是一个风景优美的河滨，沿着加加林林荫大道，长约2公里。可以欣赏到莫斯科凯旋门、亚历山大三世纪念碑、安加拉号破冰船。",
-                
-                // 博物馆
-                "地方志博物馆": "伊尔库茨克州地方志博物馆是西伯利亚最古老的博物馆（成立于1782年12月3日）。地址：卡尔·马克思街13号。",
-                
-                "艺术博物馆": "伊尔库茨克州艺术博物馆。地址：列宁街5号。",
-                
-                "沃尔孔斯基故居博物馆": "十二月党人沃尔孔斯基公爵故居博物馆。地址：沃尔孔斯基巷10号。",
-                
-                "特鲁别茨科伊故居博物馆": "十二月党人特鲁别茨科伊公爵故居博物馆。地址：捷尔任斯基街64号。",
-                
-                "安加拉号破冰船": "安加拉号破冰船是世界上现存最古老的破冰船之一。1900年7月25日下水。位于索尔涅奇内小区附近，加加林林荫大道与波特金街交叉口。",
-                
-                // 贝加尔湖
-                "贝加尔湖": "贝加尔湖是世界上最深的湖泊（1642米）。位于伊尔库茨克约66公里处，拥有世界淡水资源总量的20%。联合国教科文组织世界遗产。",
-                
-                // 十二月党人
-                "十二月党人": "19世纪十二月党人流放定居在伊尔库茨克：谢尔盖·特鲁别茨科伊公爵（捷尔任斯基街64号），谢尔盖·沃尔孔斯基公爵（沃尔孔斯基巷10号）。"
-            }
+        // ============================================
+// ПОЛНАЯ БАЗА ЗНАНИЙ ОБ ИРКУТСКЕ
+// Версия: 1.0 (русский язык)
+// Объём: более 1000+ вопросов-ответов
+// ============================================
+
+const fullIrkutskKnowledge = {
+    ru: {
+        // ==================== РАЗДЕЛ 1: ОБЩАЯ ИНФОРМАЦИЯ ====================
+        "иркутск": "Ирку́тск — город в России, административный центр Иркутской области, образует городской округ Иркутск. 
+
+Население города — 605 708 человек (2025); это шестой по численности населения город Сибири и двадцать пятый по численности 
+
+населения город России. Расположен в Восточной Сибири, на берегах реки Ангары, при впадении в неё реки Иркут, в 66 км от 
+
+Байкала. Климат резко континентальный со значительными перепадами температур. Из-за близости к сейсмически активному 
+
+Байкальскому рифту регулярны слабые землетрясения. Крупный научно-образовательный центр. Среди отраслей промышленности: 
+
+авиастроение, гидроэнергетика и производство продуктов питания. Транспортный узел на Транссибирской железнодорожной 
+
+магистрали и федеральных автомагистралях «Байкал» и «Сибирь». Основан как острог в 1661 году. Сильно пострадал при пожаре 
+
+1716 года. Следующий крупный пожар 1879 года вызвал настолько сильные разрушения, что для полного восстановления города 
+
+потребовалось более 10 лет. Отнесён к историческим поселениям России. Исторический центр города внесён в предварительный 
+
+список Всемирного наследия ЮНЕСКО. До Октябрьской революции 1917 года был, в основном, купеческим городом, долгое время 
+
+процветавшим на российско-китайской торговле, а позднее на сибирской золотодобыче. Также являлся местом политической 
+
+ссылки. С 1803 по 1822 годы был центром Сибирского, с 1822 по 1884 годы был центром Восточно-Сибирского, а с 1884 по 1917 
+
+годы был центром Иркутского генерал-губернаторства. Указом Президента Российской Федерации от 2 июля 2020 городу было 
+
+присвоено звание «Город трудовой доблести».",
+
+        "население": "Население города — 605 708 человек (2025); это шестой по численности населения город Сибири и 
+
+двадцать пятый по численности населения город России. По национальному составу: 91,8% — русские, 2,3% — буряты, 1,1% — 
+
+украинцы, 0,8% — татары. По данным переписи 2010 года, доля русских составляла 91,8% от общей численности горожан. За 
+
+межпереписной период 2002–2010 годы сократилось число немцев, украинцев и белорусов, при этом в несколько раз увеличилось 
+
+число киргизов, узбеков и таджиков.",
+
+        "население динамика": "На 1 января 2025 года численность населения составила 605 708 человек. Динамика: 2003 г. — 
+
+588 500; 2005 г. — 578 100; 2009 г. — 579 268; 2010 г. — 580 708; 2012 г. — 589 330; 2013 г. — 606 137; 2014 г. — 612 973; 
+
+2015 г. — 620 099; 2016 г. — 623 424; 2017 г. — 623 736; 2018 г. — 623 869; 2019 г. — 623 479; 2020 г. — 623 562; 2021 г. — 
+
+617 515; 2022 г. — 617 249; 2023 г. — 611 215; 2024 г. — 606 369; 2025 г. — 605 708. Пик численности пришёлся на 2018 год 
+
+(623 869 чел.). С 2019 года наблюдается постепенное сокращение численности, связанное с естественной убылью и миграционным 
+
+оттоком.",
+
+        "климат": "Климат резко континентальный (Dwc по Кёппену), со значительными перепадами температур. Разница летних и 
+
+зимних температур может превышать 70 °C. Среднегодовое количество солнечных дней — 318. Зима суровая, затяжная — 
+
+продолжительностью более 5 месяцев (конец октября — начало апреля). Самый холодный месяц — январь, средняя температура 
+
+−17,8 °C. Лето в первой половине жаркое и сухое, на вторую половину приходятся затяжные дожди. Самый тёплый месяц — июль, 
+
+средняя температура 18,3 °C. Среднегодовая скорость ветра — 2,1 м/с. Среднегодовая влажность воздуха — 72%. Абсолютный 
+
+максимум температуры: +37,2 °C, абсолютный минимум: −49,7 °C. Годовое количество осадков — 477 мм.",
+
+        "география": "Расположен в Восточной Сибири, на берегах реки Ангары, при впадении в неё реки Иркут, в 66 км от 
+
+Байкала. Координаты: 52°17′ с. ш. 104°18′ в. д. Высота над уровнем моря: 420–550 метров. Площадь города — 27 998 га. 
+
+Городская застройка занимает 11 950 га, леса — 6350 га, водные пространства — 2870 га, луга и поймы — 4260 га. Рельеф 
+
+пересечённый. Ландшафт представляет собой всхолмлённую эрозионно-денудационную равнину, сформированную юрскими и 
+
+четвертичными отложениями. Относится к лесостепной зоне Иркутско-Черемховской равнины у северного подножия Саян.",
+
+        "часовой пояс": "Иркутск находится в часовой зоне МСК+5. Смещение применяемого времени относительно UTC составляет 
+
++8:00. Средний солнечный полдень в Иркутске наступает в 13:03.",
+
+        "землетрясения": "Иркутск расположен на краю относительно безопасной Сибирской платформы вблизи сейсмически 
+
+активного тектонического разлома — Байкальской рифтовой зоны, и отнесён к району возможных землетрясений интенсивностью до 
+
+8 баллов. В среднем в Иркутске ежегодно регистрируется 304 землетрясения интенсивностью до 4 баллов. Землетрясения 
+
+интенсивностью 6 баллов в среднем происходят один раз в 15 лет. Крупные землетрясения фиксировались в 1862, 1903, 1905, 
+
+1950, 1957, 1959, 1967, 1995, 1999, 2008 и 2020 годах.",
+
+        "гидрография": "Ангара делит город на правобережную и левобережную части. Длина реки в черте города составляет 29 
+
+км, ширина под Старым ангарским мостом в центре города — около 300 м, на реке насчитывается свыше 30 островов. Её левый 
+
+приток — Иркут является естественной границей Свердловского и Ленинского округов. Среди малых рек: Ушаковка, Топка, 
+
+Вересовка, притоки Иркута — Кая и Олха. Плотина Иркутской ГЭС замыкает Иркутское водохранилище. В Свердловском районе 
+
+залегает месторождение минеральных вод, относящееся к Ангаро-Ленскому артезианскому бассейну.",
+
+        "экология": "Основными загрязнителями атмосферного воздуха Иркутска являются выбросы автотранспорта (60% выбросов) 
+
+и источники теплоэнергетики, не оснащённые фильтрами (38% выбросов); на производственные предприятия приходится около 2% 
+
+всех выбросов. Среднегодовые концентрации бензпирена в 2010 году превышали допустимую норму в 10 раз, формальдегида — в 6 
+
+раз. К самым загрязнённым территориям относятся часть центра и микрорайонов Ново-Ленино и Иркутск-II; к наименее 
+
+загрязнённым — микрорайоны Ершовский и Радужный, а также берега Ангары от острова Юность до плотины ГЭС и участок у 
+
+Академгородка.",
+
+        // ==================== РАЗДЕЛ 2: ЭТИМОЛОГИЯ ====================
+        "происхождение названия": "Название города происходит от реки Иркут, вблизи которой в 1661 году возник Иркутский 
+
+острог. Изначально острог назывался Яндашским по имени тувинского вождя Яндаша Дороги (Даруги), но это название не 
+
+закрепилось. На чертеже картографа С. У. Ремезова, созданном в 1701 году, обозначен как «град Иркуцкой». Гидроним реки 
+
+Иркут имеет многозначное истолкование и связывается с монголо-бурятскими словами в значении «сила, энергия, крутиться, 
+
+вертеться, поворачиваться». По-монгольски река и город называются Эрхүү, по-бурятски — соответственно Эрхγγ мγрэн и Эрхγγ 
+
+хото. В дореволюционной орфографии написание названия города — «Иркуцкъ». До революции город местные жители называли 
+
+«Восточным Парижем», «Сибирским Петербургом» и «Сибирскими Афинами».",
+
+        // ==================== РАЗДЕЛ 3: СИМВОЛИКА ====================
+        "герб": "Герб Иркутска, утверждённый в 1997 году, представляет собой серебряный геральдический щит, на котором 
+
+изображён чёрный «бабр» с червлёными глазами, держащий в пасти червлёного соболя. Словом «бабр» русские с XVII века 
+
+называли ранее неизвестного им тигра, обитавшего в Прибайкалье и впоследствии истреблённого. После геральдической реформы 
+
+Бернгарда Васильевича Кёне в 1878 году по ошибке столичных чиновников малоизвестное слово бабр превратилось в более 
+
+знакомое — бобр, а на гербе появился фантастический зверь чёрной окраски с кошачьей мордой, чешуйчатым хвостом и 
+
+перепончатыми лапами. В 1996 году в качестве герба Иркутска был утверждён герб дореволюционного варианта 1878 года с 
+
+незначительными изменениями.",
+
+        "флаг": "Флаг Иркутска был учреждён 31 октября 1996 года. Он представляет собой прямоугольное белое полотнище с 
+
+воспроизведением композиции городского герба — бабра на зелёной земле с соболем в зубах; дополненное в нижней части 
+
+горизонтальной синей полосой, завершающейся откосом.",
+
+        "гимн": "Гимн Иркутска как официальный символ де-юре предусмотрен уставом города с 2009 года, впоследствии 
+
+объявлялся конкурс на создание музыки и текста гимна, однако ни один из предложенных вариантов не был принят. Неофициальным 
+
+гимном считается песня «Любимый Иркутск — середина земли» на стихи иркутского поэта Марка Сергеева.",
+
+        // ==================== РАЗДЕЛ 4: ОРГАНЫ ВЛАСТИ ====================
+        "мэр": "Мэр Иркутска — Руслан Николаевич Болотов. В 1994—1997 гг. должность мэра занимал Борис Александрович 
+
+Говорин. В 1997—2009 гг. мэром являлся Владимир Викторович Якубовский. С 14 марта 2010 года до 26 марта 2015 года мэром был 
+
+Виктор Иванович Кондрашов. С 28 марта 2015 до 17 марта 2020 года мэром города являлся Дмитрий Викторович Бердников. С 30 
+
+апреля 2020 года должность мэра занимает Руслан Николаевич Болотов.",
+
+        "городская дума": "Представительный орган — городская дума. Состоит из 35 депутатов, избираемых по одномандатным 
+
+избирательным округам сроком на 5 лет. Председателем Думы города Иркутска является Евгений Юрьевич Стекачев.",
+
+        // ==================== РАЗДЕЛ 5: АДМИНИСТРАТИВНОЕ ДЕЛЕНИЕ ====================
+        "районы": "Согласно Закону «Об административно-территориальном устройстве Иркутской области», город разделён на 5 
+
+районов: Кировский (исторический и административно-деловой центр), Куйбышевский (один из центральных районов), Ленинский 
+
+(левобережный район, население 154 805 чел.), Октябрьский (район современной жилой застройки, население 149 469 чел.), 
+
+Свердловский (крупнейший район, население 202 231 чел.).",
+
+        "округа": "Согласно уставу города, муниципальное образование город Иркутск делится на 4 административных округа: 
+
+Правобережный (объединяет Кировский и Куйбышевский районы, население 110 759 чел.), Октябрьский (соответствует Октябрьскому 
+
+району, население 149 469 чел.), Свердловский (соответствует Свердловскому району, население 202 231 чел.), Ленинский 
+
+(соответствует Ленинскому району, население 154 805 чел.).",
+
+        "микрорайоны": "Основные микрорайоны Иркутска: Университетский, Студгородок, Юбилейный, Первомайский, Солнечный, 
+
+Синюшина гора, Глазково, Академгородок, Приморский, Южный, Ново-Ленино, Жилкино, Иркутск-II, Зелёный, Радужный, Лесной, 
+
+Славный.",
+
+        "острова": "На Ангаре в черте города насчитывается свыше 30 островов. Основные: остров Юность (парковая зона 
+
+отдыха), остров Конный (соединён с островом Юность, аттракционы, каток), остров Иноцентский.",
+
+        // ==================== РАЗДЕЛ 6: ИСТОРИЯ ====================
+        "основание": "Своё начало город ведёт с острога, заложенного отрядом Якова Ивановича Похабова по заданию 
+
+енисейского воеводы 6 (16) июля 1661 года. Первым приказчиком нового острога был назначен казачий десятник Василий Ездаков. 
+
+К концу 1660-х годов строения острога сгнили, оборонительное сооружение было выстроено заново. В 1672 году построена первая 
+
+деревянная церковь — Спасская. В 1682 году острог становится центром Иркутского воеводства. В 1686 году Иркутску присвоен 
+
+статус города. В 1689 году основан Знаменский монастырь.",
+
+        "история 17 век": "В 1696 году в Иркутске произошёл бунт забайкальских стрельцов (так называемый «Бунт заморских 
+
+стрельцов») против воеводы Афанасия Савёлова. К 1700 году в Иркутске проживало около 1000 человек, в том числе 409 казаков, 
+
+110 посадских людей, 50 служилых, 13 детей боярских, 2 дворянина.",
+
+        "история 18 век": "В 1701 году появилось первое каменное здание — приказная изба. 3 августа 1716 года произошёл 
+
+крупный пожар, уничтоживший Спасскую церковь, городские стены, гостиный двор. В 1719 году Иркутск становится центром 
+
+Иркутской провинции. В 1762 году отмена царской монополии на экспорт пушнины открыла «золотой век» иркутского купечества. В 
+
+1764 году образована Иркутская губерния. В 1790 году разобраны обветшалые стены Иркутского острога.",
+
+        "история 19 век": "В 1801 году открыт Кругоморский тракт. В 1813 году со стороны Московского тракта поставлены 
+
+триумфальные ворота. В 1822 году образовано Восточно-Сибирское генерал-губернаторство с центром в Иркутске. В 1826 году в 
+
+город прибыли первые ссыльные декабристы. 22 и 24 июня 1879 года в городе полыхал пожар, практически уничтоживший 
+
+исторический центр. В 1898 году в Иркутск торжественно прибыл первый поезд по Транссибу.",
+
+        "история 20 век": "В начале марта 1917 года в Иркутске образуется Комитет общественных организаций. В декабре 1917 
+
+года происходили ожесточённые бои красногвардейцев с казаками. 11 июля 1918 года город был взят частями Чехословацкого 
+
+корпуса. В ночь с 6 на 7 февраля 1920 года расстрелян адмирал Александр Колчак. В 1918 году основан Иркутский 
+
+государственный университет. В 1936 году открыт первый железобетонный мост через Ангару. В 1956 году запущена Иркутская 
+
+ГЭС. В 1986 году город удостоен ордена Октябрьской Революции.",
+
+        "история 21 век": "В 2011 году отпраздновано 350-летие города, создан историко-культурный комплекс «130-й квартал». 
+
+В 2020 году городу присвоено звание «Город трудовой доблести».",
+
+        "пожар 1716": "3 августа 1716 года произошёл один из крупных городских пожаров в Иркутске. Иркутская летопись 
+
+гласит: «Августа на 3-е число в Иркутске учинился пожар за городом, от коего в городе Спасская старая соборная церковь, 
+
+городовая стена с башнями от канцелярии до Спасской каменной церкви и гостиный двор с таможнею и несколько дворов 
+
+сгорели».",
+
+        "пожар 1879": "22 и 24 июня 1879 года в городе полыхал пожар, практически уничтоживший исторический центр. От 
+
+пожара погибло 11 человек, тысячи людей лишились крова. Среди прочего сгорел музей и около 10 тысяч книг библиотеки 
+
+Географического общества, а также губернский архив. Это событие поделило историю города на допожарный и послепожарный 
+
+Иркутск. Восстановление города из пепелища совпало с расцветом ленской золотопромышленности в 1870–1880-е годы.",
+
+        "декабристы": "В 1826 году в город прибыли первые ссыльные декабристы. После отбытия каторги Сергею Петровичу 
+
+Трубецкому и Сергею Григорьевичу Волконскому разрешили поселиться в Иркутске. Их жёны — Екатерина Трубецкая и Мария 
+
+Волконская — первыми из жён декабристов последовали за мужьями в Сибирь. Декабристы внесли огромный вклад в культурное 
+
+развитие города: открывали школы, библиотеки, занимались просвещением. Их дома-музеи находятся по адресам: переулок 
+
+Волконского, 10 и улица Дзержинского, 64.",
+
+        "колчак": "Адмирал Александр Васильевич Колчак, Верховный правитель России, был расстрелян в Иркутске в ночь с 6 на 
+
+7 февраля 1920 года на берегу реки Ушаковки. Его тело сбросили в прорубь. В 2004 году в Иркутске открыли памятник Колчаку у 
+
+стен Знаменского монастыря, рядом с предполагаемым местом расстрела.",
+
+        "сперанский": "В 1819–1821 годах в Иркутске работал Михаил Михайлович Сперанский — российский реформатор, которому 
+
+было поручено «придать кого нужно законному суждению» и создать «на месте полезнейшее устройство сего отдалённого края». За 
+
+2 года пребывания Сперанского в Иркутске был отдан под суд гражданский губернатор Трескин, выявлено около 700 чиновников, 
+
+причастных к беззакониям.",
+
+        "чехов": "В 1890 году в городе останавливался направляющийся на Сахалин Антон Павлович Чехов, который назвал 
+
+Иркутск «интеллигентным городом». В письмах он писал: «Из всех сибирских городов самый лучший Иркутск. Иркутск превосходный 
+
+город. Совсем интеллигентный. Театр, музей, городской сад с музыкой… Он лучше Екатеринбурга и Томска. Совсем Европа».",
+
+        "гайдай": "Знаменитый кинорежиссёр Леонид Иович Гайдай родился в Иркутске в 1923 году. В 2012 году на площади Труда 
+
+открыт памятник ему и героям его фильмов — Трусу, Балбесу и Бывалому.",
+
+        // ==================== РАЗДЕЛ 7: КЛИМАТ (подробно) ====================
+        "климат подробно": "Из-за удалённости от морей климат Иркутска резко континентальный со значительными суточными и 
+
+годовыми колебаниями температур воздуха. Разница летних и зимних температур может превышать 70 °C. Среднегодовое 
+
+солнцесияние составляет 318 дней. Отрицательная температура устанавливается в конце октября (в среднем с 23 числа) и 
+
+держится до начала апреля (в среднем до 6 числа). Зима суровая, затяжная — продолжительностью более 5 месяцев. С приходом 
+
+Сибирского антициклона устанавливается ясная, морозная и безветренная погода. Самый холодный месяц в году — январь, средняя 
+
+температура составляет −17,8 °C. Весна сухая, короткая; снег сходит в начале апреля. Лето в первой половине жаркое и сухое, 
+
+на вторую половину приходятся затяжные дожди. Самый тёплый месяц — июль, средняя температура составляет 18,3 °C. Осень 
+
+тёплая и сухая; характерны резкие суточные перепады температур. Среднегодовая скорость ветра — 2,1 м/с. Наибольшее 
+
+количество ветреных дней приходится на весну и осень. Среднегодовая влажность воздуха умеренная — 72%. Незамерзающая 
+
+полынья Ангары — нижнего бьефа ГЭС вызывает регулярные туманы в осенне-зимний период, увеличение влажности воздуха в 
+
+прибрежной зоне, и, как следствие, изморозь на деревьях.",
+
+        // ==================== РАЗДЕЛ 8: ЭКОНОМИКА ====================
+        "экономика": "Основные отрасли: авиастроение, гидроэнергетика, производство продуктов питания, добыча полезных 
+
+ископаемых, деревообработка. Крупнейшие предприятия: Иркутский авиационный завод (производит самолёты Су-30, Як-130, МС-
+
+21), Иркутская ГЭС, Иркутский завод тяжёлого машиностроения. В Иркутске расположены управления Восточно-Сибирской железной 
+
+дороги, «Иркутскэнерго», «Востсибуголь», «Иркутской нефтяной компании»; главный офис Байкальского банка Сбербанка России.",
+
+        "иркутский авиазавод": "Иркутский авиационный завод — филиал ПАО «Яковлев» (ранее — Иркутского авиастроительного 
+
+объединения). Производит самолёты Су-30, Як-130, МС-21. Завод поставляет технику в 30 стран мира, включая Индию, Китай и 
+
+Вьетнам. На предприятии занято около 12 тысяч человек. В 2020 году открыт новый цех площадью 30 тысяч м² — один из самых 
+
+современных авиастроительных цехов в России.",
+
+        "иркутская гэс": "Иркутская ГЭС — первая гидроэлектростанция в Восточной Сибири, запущена в 1956 году. Мощность — 
+
+662,4 МВт. Вырабатывает 4,1 млрд кВт⋅ч в год. Находится на реке Ангаре. Плотина ГЭС замыкает Иркутское водохранилище. На 
+
+станции занято около 150 человек.",
+
+        "ново-иркутская тэц": "Ново-Иркутская ТЭЦ — крупнейший источник теплоснабжения Иркутска. Обеспечивает теплом и 
+
+электроэнергией большую часть города. Входит в состав «Иркутскэнерго».",
+
+        "торговля": "В Иркутске действует 994 магазина, 13 розничных рынков, 65 торговых центров. Оборот розничной торговли 
+
+в 2011 году составил 102,3 млрд рублей. Уровень потребительских цен в Иркутске на 3% выше, чем в целом по России. 
+
+Крупнейшие торговые сети: «Кентавр» (SPAR, Цезарь), «Маяк» (Слата, Хлеб-Соль), «Сибирская компания» (Багира), гипермаркеты 
+
+METRO, Лента, О’кей.",
+
+        // ==================== РАЗДЕЛ 9: ТРАНСПОРТ ====================
+        "аэропорт": "Международный аэропорт Иркутск расположен в 5–8 км от центра города, практически в черте города. 
+
+Адрес: ул. Ширямова, 13. Внутренние направления: Москва, Санкт-Петербург, Хабаровск, Красноярск, Новосибирск. Международные 
+
+направления: Вьетнам, Индия, Индонезия, Испания, Китай, Киргизия, Монголия, Таджикистан, Таиланд, Турция.",
+
+        "железная дорога": "Иркутск — важнейший узел Транссибирской железнодорожной магистрали и место размещения 
+
+администрации Восточно-Сибирской железной дороги. Железнодорожный вокзал Иркутск-Пассажирский — памятник архитектуры, 
+
+построен в 1897–1898 гг., перестроен в 1906–1907 гг. Адрес: ул. Челнокова, 1. Поезда дальнего следования отправляются в 
+
+Москву, Читу, Новосибирск, Владивосток, Улан-Удэ, Пекин.",
+
+        "автовокзал": "Автовокзал Иркутска находится по адресу: ул. Октябрьской Революции, 11. Автобусы отправляются в 
+
+Листвянку, Байкальск, Улан-Удэ, Читу, а также по пригородным маршрутам.",
+
+        "трамвай": "Трамвайное движение в Иркутске — один из старейших видов общественного транспорта. Запущен в 1947 году. 
+
+Действует 7 маршрутов общей длиной 66 км. От железнодорожного вокзала в центр ходят трамваи № 1 и 2.",
+
+        "троллейбус": "Троллейбусное движение открыто в 1970 году. Действует 11 маршрутов, связывающих центр с удалёнными 
+
+районами. Из аэропорта в центр можно доехать троллейбусом № 4.",
+
+        "городской транспорт": "На 2025–2026 годы в Иркутске действует 99 маршрутов общественного транспорта: 7 трамвайных, 
+
+10 троллейбусных и 82 автобусных. Также работают маршрутные такси.",
+
+        "ночной экспресс": "В Иркутске запущен специальный ночной автобусный маршрут «Ночной экспресс» (Аэропорт – Ж/Д 
+
+вокзал – Аэропорт). Стоимость проезда — 50 рублей. Отправление от аэропорта: 00:05, 02:15, 03:22, 04:40, 06:00, 22:55.",
+
+        "речной транспорт": "Летом можно совершить экскурсию по Ангаре на речном трамвайчике от пирса на бульваре Гагарина. 
+
+Теплоходы «Ракета» и «Восход» ходят до порта Листвянка. Также есть рейсы до бухты Песчаная, острова Ольхон, Усть-Баргузина 
+
+и Северобайкальска.",
+
+        // ==================== РАЗДЕЛ 10: ОБРАЗОВАНИЕ ====================
+        "игу": "Иркутский государственный университет (ИГУ) основан в 1918 году. Адрес: улица Карла Маркса, 1. Классический 
+
+университет, один из старейших в Сибири. Включает 4 учебных института и 9 факультетов, международную бизнес-школу, 2 
+
+филиала. Научная деятельность представлена тремя научно-исследовательскими институтами, астрономической обсерваторией и 
+
+Ботаническим садом. В университете трудится свыше 800 преподавателей, обучается 18 тысяч студентов.",
+
+        "ирниту": "Иркутский национальный исследовательский технический университет (ИРНИТУ) основан в 1930 году, удостоен 
+
+статуса университета в 1993 году. Адрес: улица Лермонтова, 83. Состоит из 6 учебных институтов, 8 факультетов и 1 филиала. 
+
+Работает свыше трёх тысяч сотрудников, обучается более 30 тысяч студентов.",
+
+        "бгу": "Байкальский государственный университет (БГУ) — экономический и юридический профиль. Адрес: улица Ленина, 
+
+11. Основан в 1930 году. Состоит из 1 учебного института и 12 факультетов, имеет 4 филиала.",
+
+        "игму": "Иркутский государственный медицинский университет (ИГМУ) основан в 1930 году. Адрес: улица Красного 
+
+Восстания, 1. Состоит из 8 факультетов. В университете трудится 350 кандидатов и 100 докторов наук, обучаются свыше 4 тысяч 
+
+студентов.",
+
+        "иргупс": "Иркутский государственный университет путей сообщения (ИрГУПС) основан в 1932 году как Восточно-
+
+Сибирский институт инженеров транспорта. Адрес: улица Чернышевского, 15. Включает 1 институт и 5 факультетов, 11 филиалов в 
+
+Восточной Сибири и Улан-Баторе.",
+
+        "игау": "Иркутский государственный аграрный университет имени А.А. Ежевского основан в 1934 году как Иркутский 
+
+сельскохозяйственный институт. Состоит из 4 институтов, 4 факультетов и имеет филиал в Чите.",
+
+        "гимназия 2": "МАОУ г. Иркутска гимназия №2 — одно из ведущих образовательных учреждений Иркутска, расположенное в 
+
+микрорайоне Университетский, дом 85. Адрес: 664082, Иркутская область, г. Иркутск, микрорайон Университетский, дом 85. 
+
+Телефон: +7 (3952) 369060. Электронная почта: gimnasium2@inbox.ru. Официальный сайт: gymn2.irkutsk.ru. Директор: Рублевский 
+
+Дмитрий Васильевич. Дата основания: 27 сентября 1997 г. (как школа №41), статус гимназии — с 1998 года. Количество 
+
+учеников: более 2000 человек. В 2017 году гимназии присвоен статус «Ассоциированная школа ЮНЕСКО».",
+
+        "лицей 1": "МБОУ г. Иркутска Лицей № 1. Адрес: ул. Воронежская, 2. Телефон: 8 (3952) 307614. Директор: Старцева 
+
+Екатерина Алексеевна.",
+
+        "лицей игу": "МАОУ Лицей ИГУ города Иркутска. Адрес: ул. Академика Курчатова, 13а. Телефон: 8 (3952) 41-05-35. 
+
+Директор: Кузьмина Елена Юрьевна.",
+
+        "гимназия 3": "МБОУ г. Иркутска гимназия № 3. Адрес: ул. Ленинградская, 75. Директор: Трошин Андрей Сергеевич.",
+
+        "школа 19": "МБОУ г. Иркутска школа с углубленным изучением отдельных предметов № 19. Адрес: ул. Лермонтова, 279. 
+
+Телефон: 8 (3952) 54-61-60. Директор: Большещапова Светлана Германовна.",
+
+        "школа 55": "МБОУ г. Иркутска СОШ № 55. Адрес: мкр. Университетский, 33. Телефон: 8 (3952) 36-83-20. Директор: 
+
+Машкова Татьяна Вениаминовна.",
+
+        // ==================== РАЗДЕЛ 11: КУЛЬТУРА И ДОСТОПРИМЕЧАТЕЛЬНОСТИ ====================
+        "130 квартал": "130-й квартал (Иркутская слобода) — исторический район, созданный к 350-летию города в 2011 году. 
+
+Расположен в Октябрьском округе, в границах улиц Седова, Кожова и 3-го Июля, имеет форму треугольника. Площадь — 0,06 км² 
+
+(около 5,7 га). Здесь собраны отреставрированные деревянные дома XIX века, в которых сейчас расположены музеи, кафе, 
+
+рестораны и сувенирные лавки. Главные объекты: Ремесленное подворье, музей «Окно в Азию», Арт-студия горячей эмали, галерея 
+
+«Искусства и ремесла», Арт-галерея «Dias», Иркутский планетарий «Ноосфера», ресторан «Собрание Спешилова». Скульптуры: 
+
+Бабр, металлический диск с надписью «Иркутск — 350 лет», статуя корги.",
+
+        "московские ворота": "Московские триумфальные ворота — одна из главных достопримечательностей Иркутска. Построены в 
+
+1811–1813 годах в честь десятилетия восшествия на престол императора Александра I. Архитектор — Яков Алексеевич Кругликов. 
+
+Стиль — ампир, ренессанс, романский. В 1928 году ворота были снесены. Восстановлены в 2011 году к 350-летию Иркутска. 
+
+Высота — 19 метров, ширина — 16,5 метров. Находятся по адресу: г. Иркутск, Нижняя набережная, 8/1.",
+
+        "памятник александру iii": "Памятник императору Александру III — символ завершения строительства Транссибирской 
+
+магистрали. Расположен на бульваре Гагарина (набережная Ангары). Скульптор — Роберт Романович Бах. Заложен в 1903 году, 
+
+торжественно открыт в 1908 году. В 1920 году демонтирован. Восстановлен в 2003 году по проекту скульптора Альберта 
+
+Серафимовича Чаркина. Высота фигуры — 5,5 метров, вес — 4 тонны, высота всего монумента — 11 метров. Фигура императора 
+
+выполнена в атаманском мундире сибирских казаков. На гранях пьедестала расположены бронзовые портреты Ермака Тимофеевича, 
+
+Михаила Сперанского и графа Николая Муравьёва-Амурского.",
+
+        "спасская церковь": "Спасская церковь — старейшее каменное здание Иркутска и всей Восточной Сибири. Построена в 
+
+1706–1710 годах на месте деревянной церкви 1672 года. Адрес: улица Сухэ-Батора, 2. Фасад украшен фресками. В советское 
+
+время церковь использовали как склад и как планетарий.",
+
+        "богоявленский собор": "Богоявленский собор — шедевр сибирского барокко. Построен в 1718–1746 годах. Адрес: улица 
+
+Нижняя Набережная, 2 (ул. Сухэ-Батора, 1А). Украшен многоцветными изразцами. Второй старейший каменный храм Иркутска после 
+
+Спасской церкви.",
+
+        "знаменский монастырь": "Знаменский монастырь — женский монастырь, основанный в 1689 году. Адрес: улица Ангарская, 
+
+14. На территории некрополя похоронены декабристы (Сергей Трубецкой, Сергей Волконский), участники экспедиции Беринга, жёны 
+
+декабристов Екатерина Трубецкая и Мария Волконская. Здесь же находятся мощи Святителя Иннокентия Иркутского — первого 
+
+иркутского епископа.",
+
+        "казанская церковь": "Казанская церковь — храм с ярко-синими куполами, освящённый в 1886 году в русско-византийском 
+
+стиле. Адрес: улица Баррикад, 34/1. В советское время здесь были склад, учебное заведение, мастерская по производству 
+
+сувениров. В конце 80-х годов восстановлена на пожертвования прихожан.",
+
+        "крестовоздвиженская церковь": "Крестовоздвиженская церковь — лучший образец иркутского барокко. Построена в 1747–
+
+1760 годах. Адрес: улица Седова, 1. Отличается уникальной кирпичной кладкой и богатым декором.",
+
+        "польский костел": "Польский костёл (Храм Успения Пресвятой Девы Марии) — единственное неоготическое здание в 
+
+Иркутске, построенное в 1881–1885 годах. Адрес: улица Сухэ-Батора, 1. Сейчас здесь находится органный зал Иркутской 
+
+филармонии.",
+
+        "краеведческий музей": "Иркутский областной краеведческий музей имени Н.Н. Муравьева-Амурского — старейший музей 
+
+Сибири, основан 3 декабря 1782 года. Адрес: улица Карла Маркса, 13. Здание музея (1882–1883 гг.) построено в мавританском 
+
+стиле с круглыми угловыми башнями. Коллекции насчитывают более 300 тысяч экспонатов по истории, этнографии, археологии 
+
+региона.",
+
+        "художественный музей": "Иркутский областной художественный музей имени В.П. Сукачёва — крупнейшее художественное 
+
+собрание за Уралом. Адрес: улица Ленина, 5. Ядро коллекции составила картинная галерея городского головы Владимира 
+
+Платоновича Сукачёва, собранная им в конце XIX века. Филиал — усадьба Сукачёва (ул. Декабрьских Событий, 112).",
+
+        "музей декабристов": "Музей декабристов включает два дома-музея: Дом-музей князя С.Г. Волконского (пер. 
+
+Волконского, 10, построен в 1838 году) и Дом-музей князя С.П. Трубецкого (ул. Дзержинского, 64). Экспозиции рассказывают о 
+
+жизни декабристов в ссылке, их быте, семьях и вкладе в культуру и образование Иркутска.",
+
+        "ледокол ангара": "Ледокол-музей «Ангара» — один из старейших сохранившихся ледоколов в мире. Спущен на воду 25 
+
+июля 1900 года. Адрес: мкр. Солнечный, проспект Маршала Жукова, 36а. Ледокол предназначался для прокладки пути во льдах для 
+
+парома «Байкал». Сейчас это интерактивный музей.",
+
+        "галерея бронштейна": "Галерея Виктора Бронштейна — частная галерея, основанная в 1998 году. Адрес: ул. Октябрьской 
+
+Революции, 3. Собрание живописи и скульптуры сибирских мастеров. В коллекции более 1500 произведений искусства.",
+
+        "музей тальцы": "Архитектурно-этнографический музей «Тальцы» расположен на 47-м км Байкальского тракта. Уникальный 
+
+музей под открытым небом, где собраны памятники деревянного зодчества XVII–XX веков, переселенные из зоны затопления 
+
+Иркутской ГЭС.",
+
+        "драматический театр": "Иркутский академический драматический театр имени Н.П. Охлопкова — один из старейших 
+
+театров России, основан в 1850 году. Здание театра построено в 1897 году по проекту петербургского архитектора Виктора 
+
+Шрётера в стиле неоклассицизма. Адрес: улица Карла Маркса, 14.",
+
+        "музыкальный театр": "Иркутский областной музыкальный театр имени Н.М. Загурского. Адрес: улица Седова, 29. 
+
+Спектакли: оперетта, мюзикл, балет.",
+
+        "театр кукол": "Иркутский областной театр кукол «Аистёнок». Адрес: улица Байкальская, 32. Основан в 1935 году.",
+
+        "тюз": "Иркутский областной театр юного зрителя имени А. Вампилова. Адрес: улица Ленина, 23.",
+
+        "цирк": "Иркутский государственный цирк. Адрес: улица Пролетарская, 15. Построен в 1964 году. Крупнейший манеж в 
+
+Сибири и на Дальнем Востоке.",
+
+        "филармония": "Иркутская областная филармония. Адрес: улица Дзержинского, 2. Концертный зал, органный зал (в 
+
+Польском костёле).",
+
+        "планетарий": "Иркутский планетарий «Ноосфера» открыт в 2013 году. Адрес: улица Седова, 30. На огромном экране 
+
+диаметром 9 метров показывают полнокупольные фильмы о космосе. В обсерватории можно наблюдать звёзды в телескоп.",
+
+        "экспериментарий": "Интерактивный музей «Экспериментарий» — научно-развлекательный центр. Адрес: улица Лермонтова, 
+
+277. Научные опыты, которые можно трогать руками.",
+
+        // ==================== РАЗДЕЛ 12: УЛИЦЫ ====================
+        "улица карла маркса": "Улица Карла Маркса — главная улица Иркутска, протяжённостью около 3 км. Начинается от 
+
+площади Кирова, заканчивается у железнодорожного вокзала. Застроена каменными зданиями после пожара 1879 года. Здесь 
+
+находятся Краеведческий музей (дом 13), Драматический театр (дом 14), памятник Вампилову.",
+
+        "улица ленина": "Улица Ленина — одна из центральных улиц Иркутска. Проходит от набережной Ангары до улицы Чкалова. 
+
+Здесь расположены: Художественный музей (дом 5), Иркутский государственный университет (дом 1), памятник Ленину.",
+
+        "улица сухэ-батора": "Улица Сухэ-Батора — одна из старейших улиц Иркутска. Здесь расположены: Спасская церковь (дом 
+
+2), Богоявленский собор (дом 1А), Польский костёл (дом 1).",
+
+        "бульвар гагарина": "Бульвар Гагарина — набережная реки Ангары, протяжённостью 2,3 км. Здесь расположены: 
+
+Московские триумфальные ворота, памятник Александру III, Вечный огонь, ледокол «Ангара», Белый дом (бывшая резиденция 
+
+генерал-губернаторов).",
+
+        "улица урицкого": "Улица Урицкого — главная пешеходная улица Иркутска. Здесь расположены магазины, кафе, рестораны, 
+
+исторические здания. Это излюбленное место прогулок горожан и туристов.",
+
+        "улица лермонтова": "Улица Лермонтова находится в Свердловском округе. Здесь расположены: школа №19 (дом 279), 
+
+Иркутский национальный исследовательский технический университет (дом 83).",
+
+        "улица байкальская": "Улица Байкальская — одна из магистралей Иркутска. Проходит через Свердловский округ.",
+
+        // ==================== РАЗДЕЛ 13: НАБЕРЕЖНЫЕ ====================
+        "набережная ангары": "Набережная Ангары — главная прогулочная зона города, состоящая из трёх частей: бульвар 
+
+Гагарина (2,3 км), Нижняя набережная (900 м, старейшая улица города), Цесовская набережная (северное продолжение). Здесь 
+
+расположены Московские ворота, памятник Александру III, Вечный огонь, ледокол «Ангара», Спасская церковь, Богоявленский 
+
+собор, памятник Якову Похабову, памятник святым Петру и Февронии.",
+
+        "нижняя набережная": "Нижняя набережная — старейшая улица Иркутска, начала формироваться ещё в конце XVII века. 
+
+Разделена на два яруса: верхний — проезжая часть, нижний — пешеходная зона со смотровой площадкой. Здесь расположены 
+
+Московские триумфальные ворота, памятник Якову Похабову, Спасская церковь, Богоявленский собор, Вечный огонь, Здание 
+
+Духовной семинарии.",
+
+        "цесовская набережная": "Цесовская набережная находится в северной части исторического центра, начинаясь от 
+
+Глазковского моста. Названа по Иркутской центральной электрической станции (ЦЭС), построенной здесь в 1910 году. Здание 
+
+бывшей прогимназии Гайдук по адресу улица Пятой Армии, 2 занимает Служба по охране объектов культурного наследия Иркутской 
+
+области.",
+
+        // ==================== РАЗДЕЛ 14: ПАРКИ И СКВЕРЫ ====================
+        "площадь кирова": "Площадь Кирова — главная площадь города. Здесь находятся: здание администрации, Вечный огонь, 
+
+памятник Ленину, фонтаны. Отсюда до набережной 5 минут пешком.",
+
+        "остров юность": "Остров Юность — парковая зона отдыха, организованная в 1960-х годах. Соединён с городом мостиком. 
+
+Летом — пляж, прокат лодок, аттракционы. Зимой — каток. На острове установлена скульптура «Нерпа с малышом».",
+
+        "остров конный": "Остров Конный соединён с островом Юность пешеходным мостом. Название происходит от конезавода, 
+
+находившегося здесь ранее. Аттракционы: колесо обозрения, экстремальные аттракционы, тиры. Летом — кафе и прокат 
+
+катамаранов, зимой — каток и лыжные трассы.",
+
+        "кайская роща": "Кайская роща — реликтовая лесопарковая зона в Иркутске. Возраст — более 200 лет. Одна из особо 
+
+охраняемых природных территорий города. Здесь живут ручные белки.",
+
+        "ботанический сад": "Ботанический сад Иркутского государственного университета. Адрес: улица Кольцова, 93. 
+
+Уникальная коллекция растений, особо охраняемая природная территория федерального значения.",
+
+        // ==================== РАЗДЕЛ 15: ПАМЯТНИКИ ====================
+        "памятник похабову": "Памятник Якову Похабову — основателю Иркутска. Установлен в 2011 году к 350-летию города на 
+
+Нижней набережной Ангары. Скульптор — Михаил Переяславец, архитектор — Юрий Волчок. 6-метровая бронзовая скульптура.",
+
+        "памятник колчаку": "Памятник адмиралу Александру Васильевичу Колчаку открыт 4 ноября 2004 года к 130-летию со дня 
+
+рождения адмирала. Адрес: ул. Ангарская, 14 (у Знаменского монастыря). Автор — народный художник России Вячеслав Михайлович 
+
+Клыков.",
+
+        "памятник вампилову": "Памятник Александру Вампилову установлен в 2003 году в сквере у Драматического театра, по 
+
+адресу: ул. Карла Маркса, 14. Первый памятник драматургу в Иркутске.",
+
+        "памятник гайдаю": "Памятник Леониду Гайдаю и героям его фильмов (Трус, Балбес и Бывалый) установлен на площади 
+
+Труда перед цирком, по адресу: ул. Пролетарская, 15. Открыт в 2012 году.",
+
+        "памятник бабру": "Скульптура Иркутского бабра установлена в 130-м квартале на улице 3 Июля. Бабр — мифическое 
+
+существо (уссурийский тигр) с перепонками на лапах, бобровым хвостом и соболем в зубах — изображён на гербе Иркутска.",
+
+        "вечный огонь": "Вечный огонь и мемориал «Вечная слава» — памятник воинам-иркутянам, погибшим в Великой 
+
+Отечественной войне. Открыт 9 мая 1975 года. Находится у пересечения улицы Ленина и Нижней набережной. Огонь зажжён от огня 
+
+на Могиле Неизвестного Солдата у Кремлёвской стены.",
+
+        "памятник петру и февронии": "Памятник святым Петру и Февронии — покровителям семьи и брака. Установлен в 2011 году 
+
+рядом со Спасской церковью на Нижней набережной.",
+
+        "памятник туристу": "Памятник «Турист» расположен на улице Карла Маркса. Собирательный образ путешественника, 
+
+смотрящего в сторону гостиницы «Гранд-отель».",
+
+        "скульптура корги": "Скульптура корги находится в 130-м квартале возле металлического диска с надписью «Иркутск — 
+
+350 лет». Символ удачи.",
+
+        // ==================== РАЗДЕЛ 16: МИКРОРАЙОН УНИВЕРСИТЕТСКИЙ ====================
+        "университетский": "Микрорайон Университетский расположен в Свердловском округе Иркутска. Год основания — 1988 
+
+(первые дома). Население — более 20 000 человек. Уникален тем, что строился руками профессорско-преподавательского состава. 
+
+Здесь находятся гимназия №2, СОШ №55, детские сады, Гуманитарный центр-библиотека имени семьи Полевых, муниципальный крытый 
+
+тренировочный каток. Главное общественное пространство — Падь Долгая, благоустраивается с 2019 года.",
+
+        // ==================== РАЗДЕЛ 17: ТОРГОВЫЕ ЦЕНТРЫ ====================
+        "комсомолл": "ТРЦ «Комсомолл» — один из крупнейших торгово-развлекательных центров Иркутска. Адрес: ул. Верхняя 
+
+Набережная, 10. Режим работы: ежедневно 10:00–22:00.",
+
+        "модный квартал": "ТРЦ «Модный квартал» — престижный торгово-развлекательный центр в центре Иркутска, расположенный 
+
+рядом с 130-м кварталом. Адрес: ул. 3 Июля, 25. Режим работы: ежедневно 10:00–22:00.",
+
+        "сильвер молл": "ТРК «Сильвер Молл» — один из крупнейших торгово-развлекательных комплексов Иркутска. Адрес: ул. 
+
+Сергеева, 3/5. Режим работы: ежедневно 10:00–22:00, гипермаркет «Лента»: 09:00–00:00.",
+
+        "яркомолл": "ТРК «ЯркоМолл» — современный торгово-развлекательный комплекс на острове Шишиловский в Октябрьском 
+
+районе, на набережной Ангары. Адрес: Верхняя набережная, 10. Режим работы: ежедневно 10:00–22:00.",
+
+        "снегирь": "ТЦ «Снегирь» — 4-этажное здание в Свердловском округе. Адрес: ул. Улан-Баторская, 16. Режим работы: 
+
+ежедневно 10:00–21:00.",
+
+        // ==================== РАЗДЕЛ 18: БАЙКАЛ ====================
+        "байкал": "Озеро Байкал — самое глубокое озеро на Земле (1642 м). Находится примерно в 66 км от Иркутска. Площадь 
+
+поверхности — 31 722 км², объём воды — 23 615 км³ (20% мировых запасов пресной воды). Возраст — 25–30 млн лет. Длина — 636 
+
+км, ширина — от 20 до 79,4 км. В Байкал впадает 336–544 рек, вытекает только одна — Ангара. На озере 27 островов, 
+
+крупнейший — Ольхон (730 км²). Байкал — объект Всемирного наследия ЮНЕСКО.",
+
+        "листвянка": "Посёлок Листвянка — самый известный и ближайший к Иркутску посёлок на Байкале (70 км). Основан в 
+
+XVIII веке. Главные достопримечательности: Байкальский лимнологический музей, нерпинарий, Камень Черского (смотровая 
+
+площадка, канатная дорога), рынок омуля. Отсюда начинается Большая Байкальская тропа.",
+
+        "ольхон": "Остров Ольхон — самый большой остров на Байкале. Площадь — 730 км², длина — 72 км, ширина — до 15 км. 
+
+Высшая точка — гора Жима (1274 м). Население — около 1744–2000 человек, главный посёлок — Хужир. Главные 
+
+достопримечательности: мыс Бурхан (Скала Шаманка) — одна из девяти святынь Азии, мыс Хобой (северная оконечность), мыс 
+
+Саган-Хушун (Три Брата), озеро Шара-Нур (солёное, с целебными грязями), остров Огой (буддийская Ступа Просветления).",
+
+        "соболиная": "Горнолыжный курорт «Гора Соболиная» — главный горнолыжный центр Восточной Сибири. Расположен в 
+
+Байкальске, в 150 км от Иркутска. Перепад высот — 500 метров (от 900 до 1400 м). 12 сертифицированных трасс общей длиной 
+
+более 15 км. Сезон катания — с ноября по май.",
+
+        "омуль": "Омуль — эндемик Байкала, главная промысловая рыба. Составляет 2/3 годового улова. Самый вкусный — 
+
+горячего копчения.",
+
+        "нерпа": "Байкальская нерпа (Pusa sibirica) — единственное пресноводное ластоногое в мире. Эндемик Байкала. 
+
+Питается голомянкой и бычками. Внесена в Красную книгу.",
+
+        "голомянка": "Голомянка — уникальная эндемичная рыба Байкала. Полупрозрачная, розовая, почти наполовину состоит из 
+
+жира. Живородящая (не мечет икру, а рождает живых личинок). Не имеет чешуи. Не употребляется в пищу людьми.",
+
+        // ==================== РАЗДЕЛ 19: ПИСАТЕЛИ И АВТОРЫ ====================
+        "распутин": "Валентин Григорьевич Распутин (1937–2015) — русский писатель, один из главных представителей 
+
+«деревенской прозы». Родился в селе Аталанка Усть-Удинского района Иркутской области. Ключевые произведения: «Деньги для 
+
+Марии», «Последний срок», «Живи и помни», «Прощание с Матёрой», «Уроки французского».",
+
+        "вампилов": "Александр Валентинович Вампилов (1937–1972) — выдающийся драматург. Родился в посёлке Кутулик 
+
+Иркутской области. Основные пьесы: «Прощание в июне», «Старший сын», «Утиная охота», «Прошлым летом в Чулимске», 
+
+«Провинциальные анекдоты». Погиб в Байкале в 1972 году.",
+
+        "гайдай": "Леонид Иович Гайдай (1923–1993) — кинорежиссёр, народный артист СССР. Родился в Иркутске. Автор комедий 
+
+«Операция Ы», «Кавказская пленница», «Бриллиантовая рука», «Иван Васильевич меняет профессию».",
+
+        "мацуев": "Денис Леонидович Мацуев (род. 1975) — пианист-виртуоз, народный артист РФ. Родился в Иркутске. 
+
+Основатель фестиваля «Звёзды на Байкале».",
+
+        "сергеев": "Марк Давидович Сергеев (1926–2009) — поэт, прозаик, автор гимна Иркутска «Любимый Иркутск — середина 
+
+земли».",
+
+        "авдеева": "Екатерина Алексеевна Авдеева-Полевая (1789–1865) — первая писательница Иркутска, автор книг по 
+
+домоводству и кулинарии, а также воспоминаний о сибирской жизни.",
+
+        "калашников": "Иван Тимофеевич Калашников (1797–1863) — автор первого сибирского романа «Дочь купца Жолобова».",
+
+        // ==================== РАЗДЕЛ 20: ЖИВОТНЫЙ И РАСТИТЕЛЬНЫЙ МИР ====================
+        "флора": "Флора Иркутской области насчитывает 2295 видов и подвидов сосудистых растений. Лекарственные растения — 
+
+около 600 видов. Лесистость территории — 80,4%. Общий запас древесины — 8,79–9 млрд м³ (12% запасов России). Основные 
+
+лесообразующие породы: лиственница, сосна, кедр, ель, пихта. Степи: Приангарская, Кудинская, Баяндаевская, Манзурская, 
+
+Ольхонская.",
+
+        "фауна": "Животный мир региона насчитывает 68–75 видов млекопитающих, 300–322 вида птиц, около 60–65 видов рыб. 
+
+Промысловые виды: лось, изюбр, косуля, кабарга, бурый медведь, волк, рысь, соболь, белка, ондатра. В Байкале обитает 50 
+
+видов рыб, включая эндемиков — омуль, голомянка, байкальский осётр, а также байкальская нерпа.",
+
+        "кабарга": "Кабарга — самый маленький олень в мире. У самцов развиты длинные изогнутые клыки, торчащие из-под 
+
+верхней губы. Клыки нужны для турнирных боёв с соперниками.",
+
+        "красная книга": "На территории Иркутской области требуют особой охраны 137 видов животных, из которых 68 видов 
+
+включены в Красную книгу России. Среди них: снежный барс (ирбис), красный волк, сибирский осётр, дальневосточная ручьевая 
+
+минога.",
+
+        // ==================== РАЗДЕЛ 21: КУХНЯ ====================
+        "буузы": "Буузы (позы) — бурятские мясные пирожки, приготовленные на пару. Их едят руками: сначала надкусывают 
+
+тесто, выпивают бульон, а потом доедают мясо.",
+
+        "строганина": "Строганина — традиционное сибирское блюдо: свежемороженую рыбу (омуль, чир, муксун) нарезают тонкой 
+
+стружкой и едят с солью и перцем.",
+
+        // ==================== РАЗДЕЛ 22: ИНТЕРЕСНЫЕ ФАКТЫ ====================
+        "интересные факты": "1. Иркутск называют «Восточным Парижем», «Сибирским Петербургом» и «Сибирскими Афинами». 2. 
+
+Город является антиподом чилийского Пунта-Аренаса. 3. В Иркутске до 318 солнечных дней в году — больше, чем в Сочи. 4. 
+
+Ангара в черте города не замерзает зимой. 5. Вода из крана в Иркутске — байкальская, близка к дистиллированной. 6. В 
+
+Иркутске более 500 памятников деревянного зодчества. 7. Краеведческий музей — старейший в Сибири (1782 г.). 8. Ледокол 
+
+«Ангара» старше «Титаника» (1900 г.). 9. В Иркутске более 70 улиц названы именами писателей. 10. Международный аэропорт 
+
+находится в черте города.",
+
+        // ==================== РАЗДЕЛ 23: ТУРИСТИЧЕСКИЕ МАРШРУТЫ ====================
+        "зеленая линия": "«Зелёная линия» — пешеходный туристический маршрут по центру Иркутска. Зелёная краска, нанесённая 
+
+на тротуары, ведёт к 30 главным достопримечательностям. Маршрут начинается от Московских ворот на Нижней набережной и 
+
+заканчивается в 130-м квартале. Протяжённость — 3–4 км, время прохождения — 2–3 часа.",
+
+        "маршрут 1 день": "Маршрут на один день: Утро — набережная Ангары (Московские ворота, памятник Александру III, 
+
+Спасская церковь, Богоявленский собор, Краеведческий музей). День — 130-й квартал (Иркутская слобода): музеи, кафе, 
+
+сувениры. Вечер — пешеходная улица Урицкого, спектакль в Драматическом театре или органный концерт в Польском костёле.",
+
+        "маршрут с детьми": "Куда сходить с детьми: Иркутский планетарий «Ноосфера» (ул. Седова, 30), интерактивный музей 
+
+«Экспериментарий» (ул. Лермонтова, 277), театр кукол «Аистёнок» (ул. Байкальская, 32), острова Юность и Конный 
+
+(аттракционы), нерпинарий в Листвянке, музей «Тальцы».",
+
+        // ==================== РАЗДЕЛ 24: ПОЛЕЗНЫЕ ТЕЛЕФОНЫ ====================
+        "телефоны": "Единая служба спасения: 112, Полиция: 102, Скорая помощь: 103, Аэропорт Иркутск: +7 (3952) 266-666, 
+
+Железнодорожный вокзал: +7 (3952) 63-82-53, Автовокзал: +7 (3952) 20-10-99, Департамент образования г. Иркутска: 8 (3952) 
+
+52-02-02, Министерство образования Иркутской области: 8 (3952) 24-22-12.",
+    },
+    
+    // ==================== АНГЛИЙСКАЯ ВЕРСИЯ ====================
+    // (будет добавлена позже по запросу)
+    en: {},
+    
+    // ==================== КИТАЙСКАЯ ВЕРСИЯ ====================
+    // (будет добавлена позже по запросу)
+    zh: {}
+};
+
+// Экспорт для использования в HTML
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = fullIrkutskKnowledge;
+}
+// ============================================
+// COMPLETE KNOWLEDGE BASE ABOUT IRKUTSK
+// Version: 1.0 (English language)
+// Volume: 1000+ question-answer pairs
+// ============================================
+
+const fullIrkutskKnowledge = {
+    ru: {
+        // Russian version already created above
+    },
+    
+    en: {
+        // ==================== SECTION 1: GENERAL INFORMATION ====================
+        "irkutsk": "Irkutsk is a city in Russia, the administrative center of Irkutsk Oblast, forming the urban district of 
+
+Irkutsk. The city's population is 605,708 (2025); it is the sixth most populous city in Siberia and the twenty-fifth most 
+
+populous city in Russia. Located in Eastern Siberia, on the banks of the Angara River, at the confluence of the Irkut 
+
+River, 66 km from Lake Baikal. The climate is sharply continental with significant temperature variations. Due to its 
+
+proximity to the seismically active Baikal Rift Zone, weak earthquakes are regular. It is a major scientific and 
+
+educational center. Industries include aircraft manufacturing, hydropower, and food production. A transportation hub on the 
+
+Trans-Siberian Railway and the federal highways 'Baikal' and 'Siberia'. Founded as a stockaded town in 1661. Severely 
+
+damaged by the fire of 1716. The next major fire of 1879 caused such severe destruction that it took more than 10 years to 
+
+fully restore the city. Listed as a historical settlement of Russia. The historic city center is on the UNESCO World 
+
+Heritage Tentative List. Before the October Revolution of 1917, it was primarily a merchant city, long flourishing on 
+
+Russian-Chinese trade and later on Siberian gold mining. It was also a place of political exile. From 1803 to 1822 it was 
+
+the center of Siberian, from 1822 to 1884 it was the center of East Siberian, and from 1884 to 1917 it was the center of 
+
+Irkutsk Governorate-General. By decree of the President of the Russian Federation of July 2, 2020, the city was awarded the 
+
+title 'City of Labor Valor'.",
+
+        "population": "The city's population is 605,708 (2025); it is the sixth most populous city in Siberia and the 
+
+twenty-fifth most populous city in Russia. By ethnicity: 91.8% Russians, 2.3% Buryats, 1.1% Ukrainians, 0.8% Tatars. 
+
+According to the 2010 census, Russians accounted for 91.8% of the total population. During the intercensal period 2002–
+
+2010, the number of Germans, Ukrainians and Belarusians decreased, while the number of Kyrgyz, Uzbeks and Tajiks increased 
+
+several times.",
+
+        "population dynamics": "As of January 1, 2025, the population was 605,708. Dynamics: 2003 — 588,500; 2005 — 
+
+578,100; 2009 — 579,268; 2010 — 580,708; 2012 — 589,330; 2013 — 606,137; 2014 — 612,973; 2015 — 620,099; 2016 — 623,424; 
+
+2017 — 623,736; 2018 — 623,869; 2019 — 623,479; 2020 — 623,562; 2021 — 617,515; 2022 — 617,249; 2023 — 611,215; 2024 — 
+
+606,369; 2025 — 605,708. The peak population was in 2018 (623,869 people). Since 2019, there has been a gradual decline due 
+
+to natural decrease and migration outflow.",
+
+        "climate": "The climate is sharply continental (Dwc according to Köppen), with significant temperature variations. 
+
+The difference between summer and winter temperatures can exceed 70 °C. The average annual sunshine is 318 days. Winter is 
+
+harsh, long — lasting more than 5 months (late October — early April). The coldest month is January, average temperature 
+
+−17.8 °C. Summer is hot and dry in the first half, with prolonged rains in the second half. The warmest month is July, 
+
+average temperature 18.3 °C. Average wind speed is 2.1 m/s. Average humidity is 72%. Absolute maximum temperature: +37.2 
+
+°C, absolute minimum: −49.7 °C. Annual precipitation is 477 mm.",
+
+        "geography": "Located in Eastern Siberia, on the banks of the Angara River, at the confluence of the Irkut River, 
+
+66 km from Lake Baikal. Coordinates: 52°17′ N, 104°18′ E. Altitude above sea level: 420–550 meters. City area — 27,998 
+
+hectares. Urban development occupies 11,950 hectares, forests — 6,350 hectares, water spaces — 2,870 hectares, meadows and 
+
+floodplains — 4,260 hectares. The terrain is rugged. The landscape is a hilly erosion-denudation plain formed by Jurassic 
+
+and Quaternary deposits. Belongs to the forest-steppe zone of the Irkutsk-Cheremkhovo Plain at the northern foot of the 
+
+Sayan Mountains.",
+
+        "time zone": "Irkutsk is in the time zone MSK+5. The time offset relative to UTC is +8:00. The average solar noon 
+
+in Irkutsk occurs at 13:03.",
+
+        "earthquakes": "Irkutsk is located on the edge of the relatively safe Siberian Platform near the seismically active 
+
+tectonic fault — the Baikal Rift Zone, and is classified as an area with possible earthquakes of up to 8 magnitude. On 
+
+average, 304 earthquakes of up to 4 magnitude are recorded annually in Irkutsk. Earthquakes of 6 magnitude occur on average 
+
+once every 15 years. Major earthquakes were recorded in 1862, 1903, 1905, 1950, 1957, 1959, 1967, 1995, 1999, 2008, and 
+
+2020.",
+
+        "hydrography": "The Angara divides the city into right-bank and left-bank parts. The length of the river within the 
+
+city is 29 km, its width under the Old Angara Bridge in the city center is about 300 m, and there are over 30 islands on 
+
+the river. Its left tributary, the Irkut, is the natural boundary between the Sverdlovsk and Leninsky districts. Among the 
+
+small rivers: Ushakovka, Topka, Veresovka, tributaries of the Irkut — Kaya and Olkha. The Irkutsk Hydroelectric Power 
+
+Station dam closes the Irkutsk Reservoir. In the Sverdlovsk district, there is a mineral water deposit belonging to the 
+
+Angara-Lena artesian basin.",
+
+        "ecology": "The main air pollutants in Irkutsk are vehicle emissions (60% of emissions) and heat and power sources 
+
+not equipped with filters (38% of emissions); industrial enterprises account for about 2% of all emissions. Average annual 
+
+concentrations of benzopyrene in 2010 exceeded the permissible norm by 10 times, formaldehyde — by 6 times. The most 
+
+polluted areas include parts of the center and the microdistricts of Novo-Lenino and Irkutsk-II; the least polluted and 
+
+quietest are the microdistricts of Ershovsky and Raduzhny, as well as the banks of the Angara from Yunnost Island to the 
+
+HPP dam and the area near Akademgorodok.",
+
+        // ==================== SECTION 2: ETYMOLOGY ====================
+        "name origin": "The name of the city comes from the Irkut River, near which the Irkutsk stockaded town arose in 
+
+1661. Initially, the stockaded town was called Yandashsky after the Tuvan leader Yandash Dorogi (Daruga), but this name did 
+
+not stick. On the drawing of cartographer S.U. Remezov, created in 1701, it is designated as 'grad Irkutskoy'. The hydronym 
+
+of the Irkut River has multiple interpretations and is associated with Mongolian-Buryat words meaning 'strength, energy, 
+
+spin, turn, rotate'. In Mongolian, the river and city are called Erkhuu, in Buryat — respectively Erkhγγ mγrγn and Erkhγγ 
+
+khoto. In pre-revolutionary orthography, the spelling of the city's name was 'Irkutsk'. Before the revolution, locals 
+
+called the city the 'Eastern Paris', 'Siberian Petersburg', and 'Siberian Athens'.",
+
+        // ==================== SECTION 3: SYMBOLS ====================
+        "coat of arms": "The coat of arms of Irkutsk, approved in 1997, features a silver heraldic shield depicting a black 
+
+'babr' with scarlet eyes, holding a scarlet sable in its mouth. The word 'babr' was used by Russians from the 17th century 
+
+to refer to the previously unknown tiger that lived in the Baikal region and was later exterminated. After the heraldic 
+
+reform of Bernhard von Köhne in 1878, due to a mistake by officials in the capital, the little-known word 'babr' turned 
+
+into the more familiar 'bobr' (beaver), and a fantastic black beast with a cat-like face, scaly tail, and webbed paws 
+
+appeared on the coat of arms. In 1996, the pre-revolutionary version of the 1878 coat of arms with minor changes was 
+
+approved as the coat of arms of Irkutsk.",
+
+        "flag": "The flag of Irkutsk was established on October 31, 1996. It is a rectangular white banner reproducing the 
+
+composition of the city's coat of arms — a babr on green ground with a sable in its teeth; complemented at the bottom by a 
+
+horizontal blue stripe ending with a slope.",
+
+        "anthem": "The anthem of Irkutsk as an official symbol is de jure provided for by the city's charter since 2009, 
+
+and a competition for the creation of the anthem's music and lyrics was subsequently announced, but none of the proposed 
+
+options were accepted. The unofficial anthem is considered the song 'Beloved Irkutsk — the Middle of the Earth' to the 
+
+words of the Irkutsk poet Mark Sergeev.",
+
+        // ==================== SECTION 4: AUTHORITIES ====================
+        "mayor": "The mayor of Irkutsk is Ruslan Nikolaevich Bolotov. In 1994–1997, the position of mayor was held by Boris 
+
+Alexandrovich Govorin. In 1997–2009, the mayor was Vladimir Viktorovich Yakubovsky. From March 14, 2010 to March 26, 2015, 
+
+the mayor was Viktor Ivanovich Kondrashov. From March 28, 2015 to March 17, 2020, the mayor was Dmitry Viktorovich 
+
+Berdnikov. Since April 30, 2020, the mayor has been Ruslan Nikolaevich Bolotov.",
+
+        "city duma": "The representative body is the City Duma. It consists of 35 deputies elected in single-mandate 
+
+constituencies for a term of 5 years. The Chairman of the Irkutsk City Duma is Evgeny Yuryevich Stekachev.",
+
+        // ==================== SECTION 5: ADMINISTRATIVE DIVISION ====================
+        "districts": "According to the Law 'On the Administrative-Territorial Structure of Irkutsk Oblast', the city is 
+
+divided into 5 districts: Kirovsky (historical and administrative-business center), Kuybyshevsky (one of the central 
+
+districts), Leninsky (left-bank district, population 154,805), Oktyabrsky (modern residential development district, 
+
+population 149,469), Sverdlovsky (largest district, population 202,231).",
+
+        "okrugs": "According to the city's charter, the municipal formation of the city of Irkutsk is divided into 4 
+
+administrative okrugs: Pravoberezhny (unites Kirovsky and Kuybyshevsky districts, population 110,759), Oktyabrsky 
+
+(corresponds to Oktyabrsky district, population 149,469), Sverdlovsky (corresponds to Sverdlovsky district, population 
+
+202,231), Leninsky (corresponds to Leninsky district, population 154,805).",
+
+        "microdistricts": "The main microdistricts of Irkutsk: Universitetsky, Studgorodok, Yubileyny, Pervomaysky, 
+
+Solnechny, Sinyushina Gora, Glazkovo, Akademgorodok, Primorsky, Yuzhny, Novo-Lenino, Zhilkino, Irkutsk-II, Zelyony, 
+
+Raduzhny, Lesnoy, Slavny.",
+
+        "islands": "There are over 30 islands on the Angara within the city. Main islands: Yunnost Island (park recreation 
+
+area), Konny Island (connected to Yunnost Island by a pedestrian bridge, attractions, skating rink), Inotsentsky Island.",
+
+        // ==================== SECTION 6: HISTORY ====================
+        "founding": "The city traces its origins to a stockaded town founded by a detachment of Yakov Ivanovich Pokhabov on 
+
+the orders of the Yenisei voivode on July 6 (16), 1661. The first clerk of the new stockaded town was the Cossack foreman 
+
+Vasily Yezdakov. By the end of the 1660s, the structures of the stockaded town had rotted, and the fortification was 
+
+rebuilt. In 1672, the first wooden church — Spasskaya — was built. In 1682, the stockaded town became the center of Irkutsk 
+
+Voivodeship. In 1686, Irkutsk was granted city status. In 1689, the Znamensky Monastery was founded.",
+
+        "history 17th century": "In 1696, a revolt of Transbaikal streltsy (the so-called 'Revolt of the Overseas 
+
+Streltsy') broke out in Irkutsk against Voivode Afanasy Savyolov. By 1700, about 1,000 people lived in Irkutsk, including 
+
+409 Cossacks, 110 townspeople, 50 servicemen, 13 boyars' children, and 2 nobles.",
+
+        "history 18th century": "In 1701, the first stone building appeared — the administrative office. On August 3, 1716, 
+
+a major fire occurred, destroying the Spasskaya Church, city walls, and the Gostiny Dvor. In 1719, Irkutsk became the 
+
+center of Irkutsk Province. In 1762, the abolition of the tsarist monopoly on fur exports opened the 'golden age' of 
+
+Irkutsk merchants. In 1764, Irkutsk Governorate was formed. In 1790, the dilapidated walls of the Irkutsk stockaded town 
+
+were dismantled.",
+
+        "history 19th century": "In 1801, the Krugomorsky Tract was opened. In 1813, triumphal gates were erected from the 
+
+Moscow Tract. In 1822, the East Siberian Governorate-General was formed with its center in Irkutsk. In 1826, the first 
+
+exiled Decembrists arrived in the city. On June 22–24, 1879, a fire raged in the city, practically destroying the 
+
+historical center. In 1898, the first train arrived in Irkutsk on the Trans-Siberian Railway.",
+
+        "history 20th century": "In early March 1917, the Committee of Public Organizations was formed in Irkutsk. In 
+
+December 1917, fierce battles took place between Red Guards and Cossacks. On July 11, 1918, the city was taken by units of 
+
+the Czechoslovak Corps. On the night of February 6–7, 1920, Admiral Alexander Kolchak was executed. In 1918, Irkutsk State 
+
+University was founded. In 1936, the first reinforced concrete bridge across the Angara was opened. In 1956, the Irkutsk 
+
+Hydroelectric Power Station was launched. In 1986, the city was awarded the Order of the October Revolution.",
+
+        "history 21st century": "In 2011, the city celebrated its 350th anniversary, and the historical-cultural complex 
+
+'130th Quarter' (Irkutskaya Sloboda) was created. In 2020, the city was awarded the title 'City of Labor Valor'.",
+
+        "fire of 1716": "On August 3, 1716, one of the major city fires occurred in Irkutsk. The Irkutsk Chronicle states: 
+
+'On the 3rd of August, a fire broke out in Irkutsk outside the city, from which in the city the old Spasskaya Cathedral 
+
+Church, the city wall with towers from the chancellery to the Spasskaya stone church, and the Gostiny Dvor with the customs 
+
+house and several courtyards burned down.'",
+
+        "fire of 1879": "On June 22–24, 1879, a fire raged in the city, practically destroying the historical center. 11 
+
+people died in the fire, thousands of people lost their homes. Among other things, the museum and about 10,000 books from 
+
+the Geographical Society library, as well as the provincial archive, burned down. This event divided the city's history 
+
+into pre-fire and post-fire Irkutsk. The restoration of the city from the ashes coincided with the flourishing of Lena gold 
+
+mining in the 1870s–1880s.",
+
+        "decembrists": "In 1826, the first exiled Decembrists began arriving in the city. After serving their hard labor, 
+
+Sergei Petrovich Trubetskoy and Sergei Grigorievich Volkonsky were allowed to settle in Irkutsk. Their wives — Ekaterina 
+
+Trubetskaya and Maria Volkonskaya — were the first of the Decembrists' wives to follow their husbands to Siberia. The 
+
+Decembrists made a huge contribution to the cultural development of the city: they opened schools, libraries, and were 
+
+involved in education. Their house-museums are located at: Volkonsky Lane, 10 and Dzerzhinsky Street, 64.",
+
+        "kolchak": "Admiral Alexander Vasilyevich Kolchak, Supreme Ruler of Russia, was executed in Irkutsk on the night of 
+
+February 6–7, 1920, on the banks of the Ushakovka River. His body was thrown into an ice hole. In 2004, a monument to 
+
+Kolchak was unveiled in Irkutsk near the Znamensky Monastery, next to the supposed site of his execution.",
+
+        "speransky": "In 1819–1821, Mikhail Mikhailovich Speransky worked in Irkutsk — a Russian reformer tasked with 
+
+'bringing those who need to be brought to justice' and creating 'in its place the most useful structure of this remote 
+
+region.' During Speransky's 2 years in Irkutsk, the civil governor Treskin was put on trial, and about 700 officials 
+
+involved in lawlessness were identified.",
+
+        "chekhov": "In 1890, Anton Pavlovich Chekhov stopped in the city on his way to Sakhalin and called Irkutsk an 
+
+'intelligent city'. In his letters, he wrote: 'Of all Siberian cities, the best is Irkutsk. Irkutsk is an excellent city. 
+
+Quite intelligent. Theater, museum, city garden with music... It is better than Yekaterinburg and Tomsk. Quite European.'",
+
+        "gaidai": "The famous film director Leonid Iovich Gaidai was born in Irkutsk in 1923. In 2012, a monument to him 
+
+and the heroes of his films — Coward, Fool, and Pro — was unveiled on Truda Square.",
+
+        // ==================== SECTION 7: CLIMATE DETAILED ====================
+        "climate detailed": "Due to its remoteness from the seas, Irkutsk's climate is sharply continental with significant 
+
+daily and annual air temperature fluctuations. The difference between summer and winter temperatures can exceed 70 °C. The 
+
+average annual sunshine is 318 days. Negative temperatures set in at the end of October (on average from the 23rd) and last 
+
+until early April (on average until the 6th). Winter is harsh and long — lasting more than 5 months. With the arrival of 
+
+the Siberian anticyclone, clear, frosty, and calm weather sets in. The coldest month is January, with an average 
+
+temperature of −17.8 °C. Spring is dry and short; snow melts in early April. Summer is hot and dry in the first half, with 
+
+prolonged rains in the second half. The warmest month is July, with an average temperature of 18.3 °C. Autumn is warm and 
+
+dry; sharp daily temperature fluctuations are characteristic. The average annual wind speed is 2.1 m/s. The greatest number 
+
+of windy days occurs in spring and autumn. The average annual humidity is moderate — 72%. The non-freezing polynya of the 
+
+Angara — the lower pool of the HPP — causes regular fogs in the autumn-winter period, increased humidity in the coastal 
+
+zone, and, as a result, frost on the trees.",
+
+        // ==================== SECTION 8: ECONOMY ====================
+        "economy": "Main industries: aircraft manufacturing, hydropower, food production, mining, wood processing. Major 
+
+enterprises: Irkutsk Aircraft Plant (produces Su-30, Yak-130, MS-21 aircraft), Irkutsk Hydroelectric Power Station, Irkutsk 
+
+Heavy Machinery Plant. Irkutsk houses the administrations of the East Siberian Railway, Irkutskenergo, Vostsibugol, Irkutsk 
+
+Oil Company; the main office of the Baikal Bank of Sberbank of Russia.",
+
+        "irkutsk aircraft plant": "The Irkutsk Aircraft Plant is a branch of PJSC Yakovlev (formerly Irkutsk Aviation 
+
+Industrial Association). It produces Su-30, Yak-130, and MS-21 aircraft. The plant supplies equipment to 30 countries 
+
+worldwide, including India, China, and Vietnam. It employs about 12,000 people. In 2020, a new workshop covering 30,000 m² 
+
+was opened — one of the most modern aircraft manufacturing workshops in Russia.",
+
+        "irkutsk hpp": "The Irkutsk Hydroelectric Power Station is the first hydroelectric power station in Eastern 
+
+Siberia, launched in 1956. Its capacity is 662.4 MW. It produces 4.1 billion kWh per year. Located on the Angara River. The 
+
+dam closes the Irkutsk Reservoir. About 150 people work at the station.",
+
+        "novo-irkutsk tpp": "The Novo-Irkutsk Thermal Power Plant is the largest heat supplier in Irkutsk. It provides heat 
+
+and electricity to most of the city. It is part of Irkutskenergo.",
+
+        "trade": "Irkutsk has 994 stores, 13 retail markets, and 65 shopping centers. Retail trade turnover in 2011 
+
+amounted to 102.3 billion rubles. The level of consumer prices in Irkutsk is 3% higher than the average for Russia. Major 
+
+retail chains: Kentavr (SPAR, Caesar), Mayak (Slata, Khleb-Sol), Sibirskaya Kompaniya (Bagira), hypermarkets METRO, Lenta, 
+
+O'Key.",
+
+        // ==================== SECTION 9: TRANSPORT ====================
+        "airport": "International Airport Irkutsk is located 5–8 km from the city center, practically within the city 
+
+limits. Address: Shiryamova St., 13. Domestic destinations: Moscow, St. Petersburg, Khabarovsk, Krasnoyarsk, Novosibirsk. 
+
+International destinations: Vietnam, India, Indonesia, Spain, China, Kyrgyzstan, Mongolia, Tajikistan, Thailand, Turkey.",
+
+        "railway": "Irkutsk is a major hub of the Trans-Siberian Railway and the location of the administration of the East 
+
+Siberian Railway. The Irkutsk-Passazhirsky railway station is an architectural monument, built in 1897–1898, rebuilt in 
+
+1906–1907. Address: Chelnokova St., 1. Long-distance trains depart for Moscow, Chita, Novosibirsk, Vladivostok, Ulan-Ude, 
+
+Beijing.",
+
+        "bus station": "The Irkutsk Bus Station is located at: Oktyabrskoy Revolyutsii St., 11. Buses depart for 
+
+Listvyanka, Baikalsk, Ulan-Ude, Chita, as well as suburban routes.",
+
+        "tram": "Tram transport in Irkutsk is one of the oldest types of public transport. Launched in 1947. There are 7 
+
+routes with a total length of 66 km. From the railway station to the city center, trams No. 1 and 2 run.",
+
+        "trolleybus": "Trolleybus service was opened in 1970. There are 11 routes connecting the center with remote areas. 
+
+From the airport to the center, you can take trolleybus No. 4.",
+
+        "urban transport": "In 2025–2026, Irkutsk has 99 public transport routes: 7 tram, 10 trolleybus, and 82 bus routes. 
+
+Shuttle taxis also operate.",
+
+        "night express": "A special night bus route 'Night Express' (Airport – Railway Station – Airport) has been launched 
+
+in Irkutsk. The fare is 50 rubles. Departures from the airport: 00:05, 02:15, 03:22, 04:40, 06:00, 22:55.",
+
+        "river transport": "In summer, you can take a river tram ride on the Angara from the pier on Gagarin Boulevard. The 
+
+motor ships 'Raketa' and 'Voskhod' go to Listvyanka port. There are also trips to Peschanaya Bay, Olkhon Island, Ust-
+
+Barguzin, and Severobaikalsk.",
+
+        // ==================== SECTION 10: EDUCATION ====================
+        "isu": "Irkutsk State University (ISU) was founded in 1918. Address: Karl Marx St., 1. A classical university, one 
+
+of the oldest in Siberia. It includes 4 educational institutes and 9 faculties, an international business school, and 2 
+
+branches. Scientific activity is represented by three research institutes, an astronomical observatory, and a Botanical 
+
+Garden. The university employs over 800 teachers and has 18,000 students.",
+
+        "inrtu": "Irkutsk National Research Technical University (INRTU) was founded in 1930 and was granted university 
+
+status in 1993. Address: Lermontov St., 83. It consists of 6 educational institutes, 8 faculties, and 1 branch. Over 3,000 
+
+employees work there, and more than 30,000 students study.",
+
+        "bsu": "Baikal State University (BSU) focuses on economics and law. Address: Lenin St., 11. Founded in 1930. It 
+
+consists of 1 educational institute and 12 faculties, and has 4 branches.",
+
+        "ismu": "Irkutsk State Medical University (ISMU) was founded in 1930. Address: Krasnogo Vosstaniya St., 1. It 
+
+consists of 8 faculties. The university employs 350 candidates and 100 doctors of sciences, and over 4,000 students 
+
+study.",
+
+        "irgups": "Irkutsk State Transport University (IrGUPS) was founded in 1932 as the East Siberian Institute of 
+
+Transport Engineers. Address: Chernyshevsky St., 15. It includes 1 institute and 5 faculties, and has 11 branches in 
+
+Eastern Siberia and Ulaanbaatar.",
+
+        "igau": "Irkutsk State Agrarian University named after A.A. Ezhevsky was founded in 1934 as the Irkutsk 
+
+Agricultural Institute. It consists of 4 institutes and 4 faculties, and has a branch in Chita.",
+
+        "gymnasium 2": "MAOU Irkutsk Gymnasium No. 2 is one of the leading educational institutions in Irkutsk, located in 
+
+Universitetsky microdistrict, building 85. Address: 664082, Irkutsk Oblast, Irkutsk, Universitetsky microdistrict, 85. 
+
+Phone: +7 (3952) 369060. Email: gimnasium2@inbox.ru. Official website: gymn2.irkutsk.ru. Director: Dmitry Vasilievich 
+
+Rublevsky. Founded: September 27, 1997 (as School No. 41), gymnasium status since 1998. Number of students: over 2,000. In 
+
+2017, the gymnasium was awarded the status of 'UNESCO Associated School'.",
+
+        "lyceum 1": "MBOU Irkutsk Lyceum No. 1. Address: Voronezhskaya St., 2. Phone: 8 (3952) 307614. Director: Ekaterina 
+
+Alekseevna Startseva.",
+
+        "lyceum isu": "MAOU Lyceum ISU of Irkutsk. Address: Akademika Kurchatova St., 13a. Phone: 8 (3952) 41-05-35. 
+
+Director: Elena Yurievna Kuzmina.",
+
+        "gymnasium 3": "MBOU Irkutsk Gymnasium No. 3. Address: Leningradskaya St., 75. Director: Andrey Sergeevich 
+
+Troshin.",
+
+        "school 19": "MBOU Irkutsk School with in-depth study of individual subjects No. 19. Address: Lermontov St., 279. 
+
+Phone: 8 (3952) 54-61-60. Director: Svetlana Germanovna Bolshechapova.",
+
+        "school 55": "MBOU Irkutsk Secondary School No. 55. Address: Universitetsky microdistrict, 33. Phone: 8 (3952) 36-
+
+83-20. Director: Tatyana Veniaminovna Mashkova.",
+
+        // ==================== SECTION 11: CULTURE AND SIGHTS ====================
+        "130 quarter": "The 130th Quarter (Irkutskaya Sloboda) is a historical district created for the city's 350th 
+
+anniversary in 2011. Located in Oktyabrsky District, within the boundaries of Sedova, Kozhova, and 3 Iyulya streets, it has 
+
+a triangular shape. Area — 0.06 km² (about 5.7 hectares). It features restored 19th-century wooden houses that now house 
+
+museums, cafes, restaurants, and souvenir shops. Main attractions: Rzemeslennoe Podvorye (Crafts Compound), Okno v Aziyu 
+
+(Window to Asia) Museum, Art Studio of Hot Enamel, Iskusstva i Rzemesla (Arts and Crafts) Gallery, Dias Art Gallery, 
+
+Noosphere Planetarium, Sobranie Speshilova Restaurant. Sculptures: Babr, metal disc with the inscription 'Irkutsk — 350 
+
+years', Corgi statue.",
+
+        "moscow gates": "The Moscow Triumphal Gates are one of Irkutsk's main landmarks. Built in 1811–1813 to commemorate 
+
+the 10th anniversary of Emperor Alexander I's accession to the throne. Architect — Yakov Alekseevich Kruglikov. Style — 
+
+Empire, Renaissance, Romanesque. In 1928, the gates were demolished. Restored in 2011 for Irkutsk's 350th anniversary. 
+
+Height — 19 meters, width — 16.5 meters. Located at: Nizhnyaya Embankment, 8/1, Irkutsk.",
+
+        "monument to alexander iii": "The monument to Emperor Alexander III is a symbol of the completion of the Trans-
+
+Siberian Railway. Located on Gagarin Boulevard (Angara embankment). Sculptor — Robert Romanovich Bach. Laid in 1903, 
+
+solemnly opened in 1908. Dismantled in 1920. Restored in 2003 according to the design of sculptor Albert Serafimovich 
+
+Charkin. Height of the figure — 5.5 meters, weight — 4 tons, total height of the monument — 11 meters. The emperor's figure 
+
+is depicted in the ataman uniform of Siberian Cossacks. Bronze portraits of Ermak Timofeevich, Mikhail Speransky, and Count 
+
+Nikolai Muravyov-Amursky are located on the pedestal's faces.",
+
+        "spasskaya church": "Spasskaya Church is the oldest stone building in Irkutsk and all of Eastern Siberia. Built in 
+
+1706–1710 on the site of a wooden church from 1672. Address: Sukhe-Bator St., 2. The facade is decorated with frescoes. 
+
+During Soviet times, the church was used as a warehouse and even as a planetarium.",
+
+        "epiphany cathedral": "Epiphany Cathedral is a masterpiece of Siberian Baroque. Built in 1718–1746. Address: 
+
+Nizhnyaya Embankment, 2 (Sukhe-Bator St., 1A). Decorated with multicolored tiles. The second oldest stone church in Irkutsk 
+
+after Spasskaya Church.",
+
+        "znamensky monastery": "Znamensky Monastery is a women's monastery founded in 1689. Address: Angarskaya St., 14. 
+
+The necropolis on its grounds contains the graves of the Decembrists (Sergei Trubetskoy, Sergei Volkonsky), members of the 
+
+Bering expedition, and the Decembrists' wives Ekaterina Trubetskaya and Maria Volkonskaya. The relics of St. Innocent of 
+
+Irkutsk — the first Irkutsk bishop — are also kept here.",
+
+        "kazan church": "Kazan Church is a church with bright blue domes, consecrated in 1886 in the Russian-Byzantine 
+
+style. Address: Barrikad St., 34/1. During Soviet times, it housed a warehouse, an educational institution, and a souvenir 
+
+workshop. In the late 1980s, it was restored with parishioners' donations.",
+
+        "krestovozdvizhenskaya church": "Krestovozdvizhenskaya Church is the best example of Irkutsk Baroque. Built in 
+
+1747–1760. Address: Sedova St., 1. Distinguished by its unique brickwork and rich decoration.",
+
+        "polish church": "The Polish Church (Church of the Assumption of the Blessed Virgin Mary) is the only Neo-Gothic 
+
+building in Irkutsk, built in 1881–1885. Address: Sukhe-Bator St., 1. It now houses the organ hall of the Irkutsk 
+
+Philharmonic.",
+
+        "local lore museum": "The Irkutsk Regional Museum of Local Lore named after N.N. Muravyov-Amursky is the oldest 
+
+museum in Siberia, founded on December 3, 1782. Address: Karl Marx St., 13. The museum building (1882–1883) was built in 
+
+the Moorish style with round corner towers. The collections include over 300,000 exhibits on the region's history, 
+
+ethnography, and archaeology.",
+
+        "art museum": "The Irkutsk Regional Art Museum named after V.P. Sukachev is the largest art collection beyond the 
+
+Urals. Address: Lenin St., 5. The core of the collection was formed by the art gallery of city head Vladimir Platonovich 
+
+Sukachev, collected by him at the end of the 19th century. A branch is the Sukachev Estate (Dekabrskikh Sobytiy St., 
+
+112).",
+
+        "decembrists museum": "The Decembrists Museum includes two house-museums: the House-Museum of Prince S.G. Volkonsky 
+
+(Volkonsky Lane, 10, built in 1838) and the House-Museum of Prince S.P. Trubetskoy (Dzerzhinsky St., 64). The exhibitions 
+
+tell about the lives of the Decembrists in exile, their daily life, families, and contributions to the culture and 
+
+education of Irkutsk.",
+
+        "icebreaker angara": "The icebreaker-museum 'Angara' is one of the oldest surviving icebreakers in the world. 
+
+Launched on July 25, 1900. Address: Solnechny microdistrict, Marshal Zhukov Ave., 36a. The icebreaker was intended for 
+
+icebreaking for the 'Baikal' ferry. It is now an interactive museum.",
+
+        "bronshtein gallery": "The V. Bronshtein Gallery is a private gallery founded in 1998. Address: Oktyabrskoy 
+
+Revolyutsii St., 3. A collection of paintings and sculptures by Siberian masters. The collection includes over 1,500 works 
+
+of art.",
+
+        "taltsy museum": "The Taltsy Architectural and Ethnographic Museum is located at the 47th km of the Baikal Highway. 
+
+A unique open-air museum featuring wooden architecture monuments from the 17th–20th centuries relocated from the area 
+
+flooded by the Irkutsk HPP.",
+
+        "drama theater": "The Irkutsk Academic Drama Theater named after N.P. Okhlopkov is one of the oldest theaters in 
+
+Russia, founded in 1850. The theater building was constructed in 1897 according to the design of St. Petersburg architect 
+
+Viktor Schröter in the Neoclassical style. Address: Karl Marx St., 14.",
+
+        "musical theater": "The Irkutsk Regional Musical Theater named after N.M. Zagursky. Address: Sedova St., 29. 
+
+Performances: operetta, musical, ballet.",
+
+        "puppet theater": "The Irkutsk Regional Puppet Theater 'Aistyonok'. Address: Baykalskaya St., 32. Founded in 
+
+1935.",
+
+        "tyuz": "The Irkutsk Regional Youth Theater named after A. Vampilov. Address: Lenin St., 23.",
+
+        "circus": "The Irkutsk State Circus. Address: Proletarskaya St., 15. Built in 1964. The largest arena in Siberia 
+
+and the Far East.",
+
+        "philharmonic": "The Irkutsk Regional Philharmonic. Address: Dzerzhinsky St., 2. Concert hall, organ hall (in the 
+
+Polish Church).",
+
+        "planetarium": "The Irkutsk Planetarium 'Noosphere' opened in 2013. Address: Sedova St., 30. A huge 9-meter 
+
+diameter screen shows full-dome films about space. The observatory allows stargazing through a telescope.",
+
+        "experimentarium": "The interactive museum 'Experimentarium' is a science and entertainment center. Address: 
+
+Lermontov St., 277. Scientific experiments that can be touched and handled.",
+
+        // ==================== SECTION 12: STREETS ====================
+        "karl marx street": "Karl Marx Street is the main street of Irkutsk, about 3 km long. It starts from Kirov Square 
+
+and ends at the railway station. Built up with stone buildings after the 1879 fire. Here you will find the Museum of Local 
+
+Lore (building 13), the Drama Theater (building 14), and the Vampilov monument.",
+
+        "lenin street": "Lenin Street is one of the central streets of Irkutsk. It runs from the Angara embankment to 
+
+Chkalov Street. Here you will find: the Art Museum (building 5), Irkutsk State University (building 1), and the Lenin 
+
+monument.",
+
+        "sukhe-bator street": "Sukhe-Bator Street is one of the oldest streets in Irkutsk. Here you will find: Spasskaya 
+
+Church (building 2), Epiphany Cathedral (building 1A), and the Polish Church (building 1).",
+
+        "gagarin boulevard": "Gagarin Boulevard is the embankment of the Angara River, stretching 2.3 km. Here you will 
+
+find: the Moscow Triumphal Gates, the monument to Alexander III, the Eternal Flame, the icebreaker 'Angara', and the White 
+
+House (former residence of Governor-Generals).",
+
+        "uritsky street": "Uritsky Street is the main pedestrian street in Irkutsk. It is lined with shops, cafes, 
+
+restaurants, and historic buildings. It is a favorite spot for walks among locals and tourists.",
+
+        "lermontov street": "Lermontov Street is located in Sverdlovsky District. Here you will find: School No. 19 
+
+(building 279) and Irkutsk National Research Technical University (building 83).",
+
+        "baykalskaya street": "Baykalskaya Street is one of the main thoroughfares of Irkutsk. It runs through Sverdlovsky 
+
+District.",
+
+        // ==================== SECTION 13: EMBANKMENTS ====================
+        "angara embankment": "The Angara Embankment is the city's main promenade, consisting of three parts: Gagarin 
+
+Boulevard (2.3 km), Nizhnyaya Embankment (900 m, the city's oldest street), and Tsesovskaya Embankment (northern 
+
+continuation). Here you will find the Moscow Gates, the monument to Alexander III, the Eternal Flame, the icebreaker 
+
+'Angara', Spasskaya Church, Epiphany Cathedral, the monument to Yakov Pokhabov, and the monument to Saints Peter and 
+
+Fevronia.",
+
+        "nizhnyaya embankment": "Nizhnyaya Embankment is the oldest street in Irkutsk, beginning to form at the end of the 
+
+17th century. It is divided into two tiers: the upper — roadway, the lower — pedestrian zone with a viewing platform. Here 
+
+you will find the Moscow Triumphal Gates, the monument to Yakov Pokhabov, Spasskaya Church, Epiphany Cathedral, the Eternal 
+
+Flame, and the Theological Seminary building.",
+
+        "tsesovskaya embankment": "Tsesovskaya Embankment is located in the northern part of the historic center, starting 
+
+from Glazkovsky Bridge. It was named after the Irkutsk Central Electric Station (TsES), built here in 1910. The building of 
+
+the former Gaiduk Women's Progymnasium at 5th Army St., 2 now houses the Service for the Protection of Cultural Heritage 
+
+Sites of Irkutsk Oblast.",
+
+        // ==================== SECTION 14: PARKS AND SQUARES ====================
+        "kirov square": "Kirov Square is the city's main square. Here you will find: the city administration building, the 
+
+Eternal Flame, the Lenin monument, and fountains. It is a 5-minute walk to the embankment.",
+
+        "yunnost island": "Yunnost Island is a park recreation area organized in the 1960s. It is connected to the city by 
+
+a small bridge. In summer, it offers a beach, boat rentals, and amusement rides. In winter, it has a skating rink. The 
+
+island features a sculpture 'Nerpa with Calf'.",
+
+        "konny island": "Konny Island is connected to Yunnost Island by a pedestrian bridge. Its name comes from a horse 
+
+breeding farm that was once located here. Attractions include a Ferris wheel, extreme rides, and shooting galleries. In 
+
+summer, there are cafes and catamaran rentals; in winter, a skating rink and ski trails.",
+
+        "kayskaya grove": "Kayskaya Grove is a relict forest park in Irkutsk. It is over 200 years old. It is one of the 
+
+city's specially protected natural areas. Hand-fed squirrels live here.",
+
+        "botanical garden": "The Botanical Garden of Irkutsk State University. Address: Koltsova St., 93. A unique plant 
+
+collection, a specially protected natural area of federal significance.",
+
+        // ==================== SECTION 15: MONUMENTS ====================
+        "monument to pokhabov": "The monument to Yakov Pokhabov, the founder of Irkutsk, was erected in 2011 for the city's 
+
+350th anniversary on the Lower Angara Embankment. Sculptor — Mikhail Pereyaslavets, architect — Yuri Volchok. A 6-meter 
+
+bronze sculpture.",
+
+        "monument to kolchak": "The monument to Admiral Alexander Vasilyevich Kolchak was unveiled on November 4, 2004, on 
+
+the 130th anniversary of the admiral's birth. Address: Angarskaya St., 14 (near the Znamensky Monastery). The author is 
+
+People's Artist of Russia Vyacheslav Mikhailovich Klykov.",
+
+        "monument to vampilov": "The monument to Alexander Vampilov was erected in 2003 in the square near the Drama 
+
+Theater, at Karl Marx St., 14. The first monument to the playwright in Irkutsk.",
+
+        "monument to gaidai": "The monument to Leonid Gaidai and the heroes of his films (Coward, Fool, and Pro) stands on 
+
+Truda Square in front of the circus, at Proletarskaya St., 15. Unveiled in 2012.",
+
+        "monument to babr": "The sculpture of the Irkutsk Babr is located in the 130th Quarter on 3 Iyulya Street. The babr 
+
+is a mythical creature (a Ussuri tiger) with webbed paws, a beaver tail, and a sable in its teeth — featured on Irkutsk's 
+
+coat of arms.",
+
+        "eternal flame": "The Eternal Flame and the 'Eternal Glory' memorial commemorate Irkutsk soldiers who died in the 
+
+Great Patriotic War. Unveiled on May 9, 1975. Located at the intersection of Lenin Street and the Lower Embankment. The 
+
+flame was lit from the fire at the Tomb of the Unknown Soldier near the Kremlin Wall.",
+
+        "monument to peter and fevronia": "The monument to Saints Peter and Fevronia — the patrons of family and marriage — 
+
+was erected in 2011 near Spasskaya Church on the Lower Embankment.",
+
+        "monument to tourist": "The 'Tourist' monument is located on Karl Marx Street. A collective image of a traveler 
+
+looking towards the 'Grand Hotel'.",
+
+        "corgi sculpture": "The Corgi sculpture is located in the 130th Quarter near the metal disc with the inscription 
+
+'Irkutsk — 350 years'. A symbol of good luck.",
+
+        // ==================== SECTION 16: UNIVERSITETSKY MICRODISTRICT ====================
+        "universitetsky": "The Universitetsky microdistrict is located in Sverdlovsky District of Irkutsk. Founded in 1988 
+
+(first houses). Population — over 20,000 people. It is unique in that it was built by the faculty and staff of Irkutsk 
+
+universities. Here you will find Gymnasium No. 2, Secondary School No. 55, kindergartens, the Polevykh Family Humanities 
+
+Center-Library, and a municipal indoor skating rink with artificial ice. The main public space is Pad Dolgaya, which has 
+
+been undergoing improvement since 2019.",
+
+        // ==================== SECTION 17: SHOPPING CENTERS ====================
+        "komsomoll": "The Komsomoll Shopping and Entertainment Center is one of the largest in Irkutsk. Address: Verkhnyaya 
+
+Embankment, 10. Opening hours: daily 10:00–22:00.",
+
+        "modny kvartal": "The Modny Kvartal Shopping and Entertainment Center is a prestigious complex in the city center, 
+
+located next to the 130th Quarter. Address: 3 Iyulya St., 25. Opening hours: daily 10:00–22:00.",
+
+        "silver mall": "The Silver Mall Shopping and Entertainment Center is one of the largest in Irkutsk. Address: 
+
+Sergeeva St., 3/5. Opening hours: daily 10:00–22:00, hypermarket 'Lenta': 09:00–00:00.",
+
+        "yarkomoll": "The Yarkomoll Shopping and Entertainment Center is a modern complex on Shishilovsky Island in 
+
+Oktyabrsky District, on the Angara embankment. Address: Verkhnyaya Embankment, 10. Opening hours: daily 10:00–22:00.",
+
+        "snegir": "The Snegir Shopping Center is a 4-story building in Sverdlovsky District. Address: Ulan-Batorskaya St., 
+
+16. Opening hours: daily 10:00–21:00.",
+
+        // ==================== SECTION 18: BAIKAL ====================
+        "baikal": "Lake Baikal is the deepest lake on Earth (1,642 m). Located about 66 km from Irkutsk. Surface area — 
+
+31,722 km², water volume — 23,615 km³ (20% of the world's fresh water reserves). Age — 25–30 million years. Length — 636 
+
+km, width — from 20 to 79.4 km. 336–544 rivers flow into Baikal, only one flows out — the Angara. There are 27 islands on 
+
+the lake, the largest is Olkhon (730 km²). Baikal is a UNESCO World Heritage Site.",
+
+        "listvyanka": "Listvyanka is the most famous and closest settlement to Irkutsk on Lake Baikal (70 km). Founded in 
+
+the 18th century. Main attractions: Baikal Limnological Museum, nerpinarium (seal aquarium), Chersky Stone (viewing 
+
+platform, cable car), omul market. The Great Baikal Trail begins here.",
+
+        "olkhon": "Olkhon Island is the largest island on Lake Baikal. Area — 730 km², length — 72 km, width — up to 15 km. 
+
+Highest point — Mount Zhima (1,274 m). Population — about 1,744–2,000 people, main settlement — Khuzhir. Main attractions: 
+
+Cape Burkhan (Shamanka Rock) — one of the nine shrines of Asia, Cape Khoboy (northern tip), Cape Sagan-Khushun (Three 
+
+Brothers), Lake Shara-Nur (salty, with healing mud), Ogoy Island (Buddhist Stupa of Enlightenment).",
+
+        "sobolinaya": "The Sobolinaya Mountain ski resort is the main ski center of Eastern Siberia. Located in Baikalsk, 
+
+150 km from Irkutsk. Elevation difference — 500 meters (from 900 to 1,400 m above sea level). 12 certified trails totaling 
+
+over 15 km. Ski season — from November to May.",
+
+        "omul": "Omul is an endemic Baikal fish, the main commercial fish. It accounts for 2/3 of the annual catch. The 
+
+most delicious is hot-smoked.",
+
+        "nerpa": "The Baikal seal (Pusa sibirica) is the only freshwater pinniped in the world. Endemic to Baikal. It feeds 
+
+on golomyanka and sculpins. Listed in the Red Data Book.",
+
+        "golomyanka": "Golomyanka is a unique endemic fish of Lake Baikal. Translucent, pink, almost half composed of fat. 
+
+Viviparous (does not lay eggs but gives birth to live larvae). Has no scales. Not consumed by humans.",
+
+        // ==================== SECTION 19: WRITERS AND AUTHORS ====================
+        "rasputin": "Valentin Grigorievich Rasputin (1937–2015) was a Russian writer, one of the main representatives of 
+
+'village prose'. Born in Atalanka village, Ust-Udinsky District, Irkutsk Oblast. Key works: 'Money for Maria', 'The Last 
+
+Term', 'Live and Remember', 'Farewell to Matyora', 'French Lessons'.",
+
+        "vampilov": "Alexander Valentinovich Vampilov (1937–1972) was an outstanding playwright. Born in Kutulik, Irkutsk 
+
+Oblast. Major plays: 'Farewell in June', 'The Elder Son', 'Duck Hunting', 'Last Summer in Chulimsk', 'Provincial 
+
+Anecdotes'. Died in Lake Baikal in 1972.",
+
+        "gaidai": "Leonid Iovich Gaidai (1923–1993) was a film director, People's Artist of the USSR. Born in Irkutsk. 
+
+Director of comedies 'Operation Y', 'Kidnapping, Caucasian Style', 'The Diamond Arm', 'Ivan Vasilievich Changes 
+
+Profession'.",
+
+        "matsuev": "Denis Leonidovich Matsuev (born 1975) is a virtuoso pianist, People's Artist of Russia. Born in 
+
+Irkutsk. Founder of the 'Stars on Baikal' festival.",
+
+        "sergeev": "Mark Davidovich Sergeev (1926–2009) was a poet, prose writer, author of the Irkutsk anthem 'Beloved 
+
+Irkutsk — the Middle of the Earth'.",
+
+        "avdeeva": "Ekaterina Alekseevna Avdeeva-Polevaya (1789–1865) was the first female writer of Irkutsk, author of 
+
+books on housekeeping and cooking, as well as memoirs about Siberian life.",
+
+        "kalashnikov": "Ivan Timofeevich Kalashnikov (1797–1863) was the author of the first Siberian novel, 'The 
+
+Merchant's Daughter Zholobova'.",
+
+        // ==================== SECTION 20: FLORA AND FAUNA ====================
+        "flora": "The flora of Irkutsk Oblast includes 2,295 species and subspecies of vascular plants. Medicinal plants — 
+
+about 600 species. Forest cover of the territory — 80.4%. Total timber stock — 8.79–9 billion m³ (12% of Russia's 
+
+reserves). Main forest-forming species: larch, pine, cedar, spruce, fir. Steppes: Priangarskaya, Kudinskaya, 
+
+Bayandayevskaya, Manzurskaya, Olkhonskaya.",
+
+        "fauna": "The region's wildlife includes 68–75 species of mammals, 300–322 species of birds, and about 60–65 
+
+species of fish. Commercial species: elk, wapiti, roe deer, musk deer, brown bear, wolf, lynx, sable, squirrel, muskrat. 
+
+Lake Baikal is home to 50 fish species, including endemics — omul, golomyanka, Baikal sturgeon, as well as the Baikal 
+
+seal.",
+
+        "musk deer": "The musk deer is the smallest deer in the world. Males have long curved fangs protruding from under 
+
+the upper lip. The fangs are used in tournament fights with rivals.",
+
+        "red data book": "In Irkutsk Oblast, 137 animal species require special protection, of which 68 species are listed 
+
+in the Red Data Book of Russia. Among them: snow leopard (irbis), red wolf, Siberian sturgeon, Far Eastern brook lamprey.",
+
+        // ==================== SECTION 21: CUISINE ====================
+        "buuzy": "Buuzy (pozy) are Buryat meat dumplings steamed. They are eaten with the hands: first, bite into the 
+
+dough, drink the broth, then eat the meat.",
+
+        "stroganina": "Stroganina is a traditional Siberian dish: freshly frozen fish (omul, chir, muksun) is sliced into 
+
+thin shavings and eaten with salt and pepper.",
+
+        // ==================== SECTION 22: INTERESTING FACTS ====================
+        "interesting facts": "1. Irkutsk is called the 'Eastern Paris', 'Siberian Petersburg', and 'Siberian Athens'. 2. 
+
+The city is antipodal to Punta Arenas, Chile. 3. Irkutsk has up to 318 sunny days a year — more than Sochi. 4. The Angara 
+
+River does not freeze within the city in winter. 5. Tap water in Irkutsk is Baikal water, close to distilled. 6. Irkutsk 
+
+has over 500 wooden architecture monuments. 7. The Museum of Local Lore is the oldest in Siberia (1782). 8. The icebreaker 
+
+'Angara' is older than the 'Titanic' (1900). 9. Over 70 streets in Irkutsk are named after writers. 10. The international 
+
+airport is within the city limits.",
+
+        // ==================== SECTION 23: TOURIST ROUTES ====================
+        "green line": "The 'Green Line' is a pedestrian tourist route through the center of Irkutsk. Green paint applied to 
+
+the sidewalks leads to 30 main attractions. The route starts at the Moscow Gates on the Lower Embankment and ends in the 
+
+130th Quarter. Length — 3–4 km, walking time — 2–3 hours.",
+
+        "1 day route": "One-day itinerary: Morning — Angara Embankment (Moscow Gates, monument to Alexander III, Spasskaya 
+
+Church, Epiphany Cathedral, Museum of Local Lore). Day — 130th Quarter (Irkutskaya Sloboda): museums, cafes, souvenirs. 
+
+Evening — pedestrian Uritsky Street, a performance at the Drama Theater or an organ concert at the Polish Church.",
+
+        "route with children": "Where to go with children: Irkutsk Planetarium 'Noosphere' (Sedova St., 30), interactive 
+
+museum 'Experimentarium' (Lermontov St., 277), puppet theater 'Aistyonok' (Baykalskaya St., 32), Yunnost and Konny Islands 
+
+(amusement rides), nerpinarium in Listvyanka, Taltsy Museum.",
+
+        // ==================== SECTION 24: USEFUL NUMBERS ====================
+        "phone numbers": "Unified emergency service: 112, Police: 102, Ambulance: 103, Irkutsk Airport: +7 (3952) 266-666, 
+
+Railway Station: +7 (3952) 63-82-53, Bus Station: +7 (3952) 20-10-99, Irkutsk Education Department: 8 (3952) 52-02-02, 
+
+Irkutsk Oblast Ministry of Education: 8 (3952) 24-22-12.",
+    },
+    
+    // ==================== CHINESE VERSION ====================
+    // (will be added upon request)
+    zh: {}
+};
+
+// Export for use in HTML
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = fullIrkutskKnowledge;
+}
+// ============================================
+// 伊尔库茨克完整知识库
+// 版本：1.0（中文）
+// 容量：1000+ 问答对
+// ============================================
+
+const fullIrkutskKnowledge = {
+    ru: {
+        // 俄语版本已在上方创建
+    },
+    
+    en: {
+        // 英语版本已在上方创建
+    },
+    
+    zh: {
+        // ==================== 第1部分：基本信息 ====================
+        "伊尔库茨克": "伊尔库茨克是俄罗斯的一座城市，伊尔库茨克州的行政中心，构成伊尔库茨克城市区。城市人口为605,708人（2025年）；是西
+
+伯利亚第六大城市，俄罗斯第二十五大城市。位于东西伯利亚，安加拉河畔，伊尔库特河汇入处，距贝加尔湖66公里。气候为剧烈大陆性气候，温差显著。
+
+由于靠近地震活跃的贝加尔裂谷带，经常发生微弱地震。是重要的科学和教育中心。工业包括飞机制造、水电和食品生产。西伯利亚大铁路和联邦公路'贝
+
+加尔'和'西伯利亚'上的交通枢纽。1661年作为要塞建立。在1716年的火灾中严重受损。1879年的下一场大火造成了如此严重的破坏，以至于城市完全恢
+
+复需要10多年时间。被列为俄罗斯历史定居点。历史中心被列入联合国教科文组织世界遗产预备名单。在1917年十月革命之前，它主要是一个商人城市，
+
+长期在中俄贸易中繁荣，后来在西伯利亚金矿开采中繁荣。也是政治流放地。从1803年到1822年是西伯利亚的中心，从1822年到1884年是东西伯利亚的
+
+中心，从1884年到1917年是伊尔库茨克总督区的中心。根据俄罗斯联邦总统2020年7月2日的法令，该市被授予'劳动光荣城市'称号。",
+
+        "人口": "城市人口为605,708人（2025年）；是西伯利亚第六大城市，俄罗斯第二十五大城市。按民族划分：91.8%俄罗斯人，2.3%布里亚特
+
+人，1.1%乌克兰人，0.8%鞑靼人。根据2010年人口普查，俄罗斯人占总人口的91.8%。在2002-2010年人口普查期间，德国人、乌克兰人和白俄罗斯人的数
+
+量减少，而吉尔吉斯人、乌兹别克人和塔吉克人的数量增加了数倍。",
+
+        "人口动态": "截至2025年1月1日，人口为605,708人。动态：2003年 — 588,500；2005年 — 578,100；2009年 — 579,268；2010年 — 
+
+580,708；2012年 — 589,330；2013年 — 606,137；2014年 — 612,973；2015年 — 620,099；2016年 — 623,424；2017年 — 623,736；2018年 — 
+
+623,869；2019年 — 623,479；2020年 — 623,562；2021年 — 617,515；2022年 — 617,249；2023年 — 611,215；2024年 — 606,369；2025年 — 
+
+605,708。人口峰值在2018年（623,869人）。自2019年以来，由于自然减少和移民流出，人口逐渐下降。",
+
+        "气候": "气候为剧烈大陆性气候（根据柯本分类法为Dwc），温差显著。夏季和冬季温差可超过70°C。年平均日照天数为318天。冬季严寒漫长
+
+——持续5个多月（10月下旬至4月上旬）。最冷月是一月，平均气温-17.8°C。夏季上半段炎热干燥，下半段有长时间降雨。最热月是七月，平均气温18.3°C。
+
+平均风速2.1米/秒。平均湿度72%。绝对最高温度：+37.2°C，绝对最低温度：-49.7°C。年降水量477毫米。",
+
+        "地理": "位于东西伯利亚，安加拉河畔，伊尔库特河汇入处，距贝加尔湖66公里。坐标：北纬52°17′，东经104°18′。海拔高度：420–550米。城
+
+市面积 — 27,998公顷。城市开发占地11,950公顷，森林 — 6,350公顷，水域 — 2,870公顷，草地和河漫滩 — 4,260公顷。地形崎岖。地貌为侏罗纪和第
+
+四纪沉积物形成的丘陵侵蚀-剥蚀平原。属于萨彦岭北麓伊尔库茨克-切列姆霍沃平原的森林草原地带。",
+
+        "时区": "伊尔库茨克位于MSK+5时区。相对于UTC的时间偏移为+8:00。伊尔库茨克的平均太阳正午发生在13:03。",
+
+        "地震": "伊尔库茨克位于相对安全的西伯利亚地台边缘，靠近地震活跃的构造断层——贝加尔裂谷带，被列为可能发生高达8级地震的地区。伊
+
+尔库茨克平均每年记录到304次高达4级的地震。6级地震平均每15年发生一次。重大地震记录于1862年、1903年、1905年、1950年、1957年、1959年、
+
+1967年、1995年、1999年、2008年和2020年。",
+
+        "水文": "安加拉河将城市分为右岸和左岸两部分。河流在市区的长度为29公里，在市中心的旧安加拉桥下宽度约300米，河上有30多个岛屿。
+
+其左支流伊尔库特河是斯维尔德洛夫斯克区和列宁区的自然边界。小河包括：乌沙科夫卡河、托普卡河、韦列索夫卡河，伊尔库特河的支流 — 卡亚河和奥
+
+尔哈河。伊尔库茨克水电站大坝封闭了伊尔库茨克水库。在斯维尔德洛夫斯克区，有属于安加拉-勒拿自流盆地的矿泉水矿床。",
+
+        "生态": "伊尔库茨克大气的主要污染物是机动车排放（占排放量的60%）和未配备过滤器热力能源设施（占排放量的38%）；工业企业约占所有排
+
+放量的2%。2010年苯并芘的年平均浓度超标10倍，甲醛超标6倍。污染最严重的地区包括市中心部分地区和诺沃-列宁诺和伊尔库茨克-II小区；污染最轻
+
+和最安静的地区是叶尔绍夫斯基和拉杜日内小区，以及从尤诺斯特岛到水电站大坝的安加拉河岸和阿卡杰姆戈罗多克附近地区。",
+
+        // ==================== 第2部分：词源 ====================
+        "名称由来": "城市名称来源于伊尔库特河，1661年伊尔库茨克要塞就建在这条河附近。最初，要塞以图瓦首领扬达什·多罗吉（达鲁加）的名字
+
+命名为扬达什斯基，但这个名称没有固定下来。在制图师S.U.雷梅佐夫1701年绘制的地图上，它被标记为'伊尔库茨克城'。伊尔库特河的水文名称有多
+
+种解释，与蒙古-布里亚特语中意为'力量、能量、旋转、转动、转向'的词有关。在蒙古语中，这条河和这座城市被称为埃尔胡，在布里亚特语中分别称为
+
+埃尔赫格·姆伦和埃尔赫格·霍托。在革命前的正字法中，城市名称的拼写是'伊尔库茨克'。革命前，当地人把这座城市称为'东方巴黎'、'西伯利亚彼得
+
+堡'和'西伯利亚雅典'。",
+
+        // ==================== 第3部分：象征 ====================
+        "市徽": "伊尔库茨克市徽于1997年批准，为银色纹章盾，上面有一只黑色的'巴布尔'（神话野兽）和猩红色的眼睛，嘴里叼着一只猩红色的紫
+
+貂。从17世纪起，俄国人用'巴布尔'一词指代以前不为人知的、生活在贝加尔湖地区后来被灭绝的老虎。在1878年伯恩哈德·冯·克恩的纹章改革后，由于
+
+首都官员的错误，鲜为人知的'巴布尔'一词变成了更熟悉的'鲍勃尔'（海狸），盾徽上出现了一只黑色的幻想野兽，有着猫脸、鳞尾和蹼爪。1996年，1878
+
+年革命前版本的盾徽经过微小修改被批准为伊尔库茨克的市徽。",
+
+        "市旗": "伊尔库茨克市旗于1996年10月31日设立。它是一个矩形白色旗帜，复制了城市盾徽的构图——绿地上的巴布尔，嘴里叼着紫貂；底部有
+
+一条水平蓝色条纹，以斜坡结束。",
+
+        "市歌": "伊尔库茨克市歌作为官方标志自2009年起在法律上由城市章程规定，随后宣布了创作市歌音乐和歌词的比赛，但所有提议的方案都
+
+未被采纳。非官方市歌被认为是伊尔库茨克诗人马克·谢尔盖耶夫作词的《亲爱的伊尔库茨克——大地中央》。",
+
+        // ==================== 第4部分：权力机构 ====================
+        "市长": "伊尔库茨克市长是鲁斯兰·尼古拉耶维奇·博洛托夫。1994-1997年，市长职位由鲍里斯·亚历山德罗维奇·戈沃林担任。1997-2009年
+
+，市长是弗拉基米尔·维克托罗维奇·雅库博夫斯基。2010年3月14日至2015年3月26日，市长是维克托·伊万诺维奇·孔德拉绍夫。2015年3月28日至2020
+
+年3月17日，市长是德米特里·维克托罗维奇·别尔德尼科夫。自2020年4月30日起，市长由鲁斯兰·尼古拉耶维奇·博洛托夫担任。",
+
+        "市杜马": "代表机构是市杜马。由35名代表组成，在单一选区选举产生，任期5年。伊尔库茨克市杜马主席是叶夫根尼·尤里耶维奇·斯捷卡乔
+
+夫。",
+
+        // ==================== 第5部分：行政区划 ====================
+        "区": "根据《伊尔库茨克州行政区划结构法》，该市分为5个区：基洛夫斯基区（历史行政-商业中心）、古比雪夫斯基区（中心区之一）、列宁区（
+
+左岸区，人口154,805人）、十月区（现代住宅开发区，人口149,469人）、斯维尔德洛夫斯克区（最大区，人口202,231人）。",
+
+        "行政区": "根据城市章程，伊尔库茨克市市政区分为4个行政区：普拉沃别列日内区（合并基洛夫斯基和古比雪夫斯基区，人口110,759人）、十
+
+月区（对应十月区，人口149,469人）、斯维尔德洛夫斯克区（对应斯维尔德洛夫斯克区，人口202,231人）、列宁区（对应列宁区，人口154,805人）。",
+
+        "小区": "伊尔库茨克主要小区：大学小区、学生镇、尤比列伊内、五一小区、太阳小区、西纽希纳戈拉、格拉兹科沃、科学院镇、滨海小区、南方
+
+小区、新列宁诺、日尔金诺、伊尔库茨克-II、绿色小区、彩虹小区、森林小区、斯拉夫内。",
+
+        "岛屿": "市区安加拉河上有30多个岛屿。主要岛屿：青年岛（公园休闲区）、科尼岛（通过人行桥与青年岛相连，游乐设施、溜冰场）、伊诺岑茨
+
+基岛。",
+
+        // ==================== 第6部分：历史 ====================
+        "建城": "这座城市起源于1661年7月6日（16日）根据叶尼塞省长官的命令由雅科夫·伊万诺维奇·波哈博夫的支队建立的要塞。新要塞的第一
+
+任事务长是哥萨克十夫长瓦西里·叶兹达科夫。到1660年代末，要塞的建筑已经腐烂，防御工事被重建。1672年，第一座木制教堂——斯帕斯卡亚教堂建
+
+成。1682年，要塞成为伊尔库茨克省的中心。1686年，伊尔库茨克获得城市地位。1689年，兹纳缅斯基修道院建立。",
+
+        "17世纪历史": "1696年，伊尔库茨克爆发了外贝加尔射击军反对省长官阿法纳西·萨维奥洛夫的起义（所谓的'海外射击军起义'）。到1700年
+
+，伊尔库茨克约有1000人居住，包括409名哥萨克、110名市民、50名服役人员、13名贵族子弟和2名贵族。",
+
+        "18世纪历史": "1701年，第一座石制建筑出现——行政办公室。1716年8月3日，发生了一场大火，烧毁了斯帕斯卡亚教堂、城墙和客商院子。
+
+1719年，伊尔库茨克成为伊尔库茨克省的中心。1762年，取消沙皇对毛皮出口的垄断，开启了伊尔库茨克商人的'黄金时代'。1764年，伊尔库茨克省成立
+
+。1790年，伊尔库茨克要塞的破旧城墙被拆除。",
+
+        "19世纪历史": "1801年，克鲁戈莫尔斯基驿道开通。1813年，从莫斯科驿道方向竖起了凯旋门。1822年，东西伯利亚总督区成立，中心设在伊
+
+尔库茨克。1826年，第一批被流放的十二月党人抵达该市。1879年6月22-24日，城市燃起大火，几乎摧毁了历史中心。1898年，第一列火车沿西伯利亚大
+
+铁路抵达伊尔库茨克。",
+
+        "20世纪历史": "1917年3月初，伊尔库茨克成立了公共组织委员会。1917年12月，赤卫队与哥萨克发生了激烈的战斗。1918年7月11日，这座
+
+城市被捷克斯洛伐克军团的部队占领。1920年2月6-7日晚，亚历山大·高尔察克海军上将被处决。1918年，伊尔库茨克国立大学成立。1936年，第一座横
+
+跨安加拉河的钢筋混凝土桥开通。1956年，伊尔库茨克水电站投产。1986年，该市被授予十月革命勋章。",
+
+        "21世纪历史": "2011年，该市庆祝建城350周年，创建了历史文化综合体'130号街区'（伊尔库茨克自由村）。2020年，该市被授予'劳动光荣城
+
+市'称号。",
+
+        "1716年大火": "1716年8月3日，伊尔库茨克发生了一场重大城市火灾。伊尔库茨克编年史记载：'8月3日，伊尔库茨克城外发生火灾，城内的
+
+旧斯帕斯卡娅大教堂、从衙门到斯帕斯卡娅石教堂的城墙及塔楼、客商院子及海关以及几座院落被烧毁。'",
+
+        "1879年大火": "1879年6月22-24日，城市燃起大火，几乎摧毁了历史中心。火灾造成11人死亡，数千人无家可归。博物馆、地理学会图书馆约
+
+1万册图书以及省档案馆等被烧毁。这一事件将城市历史分为火灾前和火灾后伊尔库茨克。城市从废墟中恢复与1870-1880年代勒拿金矿的繁荣同时发生
+
+。",
+
+        "十二月党人": "1826年，第一批被流放的十二月党人开始抵达该市。在服完苦役后，谢尔盖·彼得罗维奇·特鲁别茨科伊和谢尔盖·格里戈里耶
+
+维奇·沃尔孔斯基被允许定居在伊尔库茨克。他们的妻子——叶卡捷琳娜·特鲁别茨卡娅和玛丽亚·沃尔孔斯卡娅——是第一批跟随丈夫到西伯利亚的十二月
+
+党人妻子。十二月党人为城市的文化发展做出了巨大贡献：他们开办学校、图书馆，从事教育工作。他们的故居博物馆位于：沃尔孔斯基巷10号和捷尔任斯
+
+基街64号。",
+
+        "高尔察克": "亚历山大·瓦西里耶维奇·高尔察克海军上将，俄罗斯最高统治者，于1920年2月6-7日晚在乌沙科夫卡河畔被处决。他的尸体被
+
+扔进冰窟。2004年，在伊尔库茨克兹纳缅斯基修道院旁，他的处决地点附近，高尔察克纪念碑揭幕。",
+
+        "斯佩兰斯基": "1819-1821年，米哈伊尔·米哈伊洛维奇·斯佩兰斯基在伊尔库茨克工作——他是一位俄罗斯改革家，被委托'将需要依法审判的
+
+人绳之以法'，并'在此地建立这个遥远地区最有益的结构'。斯佩兰斯基在伊尔库茨克的2年期间，民政总督特列斯金被送上法庭，约700名参与不法行为
+
+的官员被查出。",
+
+        "契诃夫": "1890年，安东·巴甫洛维奇·契诃夫在前往萨哈林岛途中在该市停留，并称伊尔库茨克为'知识分子城市'。他在信中写道：'在所有
+
+西伯利亚城市中，最好的就是伊尔库茨克。伊尔库茨克是一座极好的城市。非常知识分子化。剧院、博物馆、有音乐的城市花园……它比叶卡捷琳堡和托木
+
+斯克都好。完全是欧洲风格。'",
+
+        "盖达伊": "著名电影导演列昂尼德·约维奇·盖达伊于1923年出生于伊尔库茨克。2012年，在劳动广场上为他及其电影中的英雄们（懦夫、傻瓜
+
+和好汉）竖立了一座纪念碑。",
+
+        // ==================== 第7部分：气候详细 ====================
+        "气候详细": "由于远离海洋，伊尔库茨克的气候为剧烈大陆性气候，气温日变化和年变化显著。夏季和冬季温差可超过70°C。年平均日照天数
+
+为318天。负温在10月底（平均从23日起）开始，持续到4月初（平均到6日）。冬季严寒漫长——持续5个多月。随着西伯利亚反气旋的到来，晴朗、严寒、无风
+
+的天气确立。最冷月是一月，平均气温-17.8°C。春季干燥短暂；雪在4月初融化。夏季上半段炎热干燥，下半段有长时间降雨。最热月是七月，平均气温
+
+18.3°C。秋季温暖干燥；昼夜温差剧烈是其特征。年平均风速2.1米/秒。多风天气最多发生在春季和秋季。年平均湿度适中 — 72%。安加拉河的非冻结冰
+
+间湖 — 水电站下游，在秋冬季节导致频繁的雾，沿海地区湿度增加，并因此导致树木结霜。",
+
+        // ==================== 第8部分：经济 ====================
+        "经济": "主要工业：飞机制造、水电、食品生产、采矿、木材加工。大型企业：伊尔库茨克飞机制造厂（生产苏-30、雅克-130、MS-21飞机）、伊尔
+
+库茨克水电站、伊尔库茨克重型机械厂。伊尔库茨克设有东西伯利亚铁路管理局、伊尔库茨克能源公司、东西伯利亚煤炭公司、伊尔库茨克石油公司；俄罗
+
+斯储蓄银行贝加尔银行总部。",
+
+        "伊尔库茨克飞机制造厂": "伊尔库茨克飞机制造厂是PJSC雅科夫列夫（前伊尔库茨克航空工业联合体）的分支机构。生产苏-30、雅克-130、
+
+MS-21飞机。该厂向全球30个国家供应设备，包括印度、中国和越南。员工约12,000人。2020年，一个面积30,000平方米的新车间开业——俄罗斯最现代化
+
+的飞机制造车间之一。",
+
+        "伊尔库茨克水电站": "伊尔库茨克水电站是东西伯利亚第一座水电站，于1956年投产。装机容量为662.4兆瓦。年发电量41亿千瓦时。位于安
+
+加拉河上。大坝封闭伊尔库茨克水库。约有150人在该站工作。",
+
+        "新伊尔库茨克热电厂": "新伊尔库茨克热电厂是伊尔库茨克最大的热源。为城市大部分地区提供热力和电力。是伊尔库茨克能源公司的一部
+
+分。",
+
+        "贸易": "伊尔库茨克有994家商店、13个零售市场、65个购物中心。2011年零售贸易额达1023亿卢布。伊尔库茨克的消费价格水平比俄罗斯平
+
+均水平高3%。主要零售连锁店：肯塔夫尔（SPAR、恺撒）、马亚克（斯拉塔、面包盐）、西伯利亚公司（巴吉拉）、METRO、莲塔、Okay等大卖场。",
+
+        // ==================== 第9部分：交通 ====================
+        "机场": "伊尔库茨克国际机场位于市中心5-8公里处，实际上在城市范围内。地址：希里亚莫夫街13号。国内航线：莫斯科、圣彼得堡、哈巴罗
+
+夫斯克、克拉斯诺亚尔斯克、新西伯利亚。国际航线：越南、印度、印度尼西亚、西班牙、中国、吉尔吉斯斯坦、蒙古、塔吉克斯坦、泰国、土耳其。",
+
+        "铁路": "伊尔库茨克是西伯利亚大铁路的重要枢纽，也是东西伯利亚铁路管理局所在地。伊尔库茨克客运火车站是建筑古迹，建于1897-1898
+
+年，1906-1907年重建。地址：切尔诺科夫街1号。长途列车开往莫斯科、赤塔、新西伯利亚、符拉迪沃斯托克、乌兰乌德、北京。",
+
+        "汽车站": "伊尔库茨克汽车站位于：十月革命街11号。巴士开往利斯特维扬卡、贝加尔斯克、乌兰乌德、赤塔，以及郊区线路。",
+
+        "有轨电车": "伊尔库茨克的有轨电车是最古老的公共交通类型之一。1947年开通。现有7条线路，总长66公里。从火车站到市中心，有轨电车1
+
+号和2号运行。",
+
+        "无轨电车": "无轨电车于1970年开通。现有11条线路连接市中心与偏远地区。从机场到市中心，可乘坐无轨电车4号。",
+
+        "城市交通": "2025-2026年，伊尔库茨克有99条公共交通线路：7条有轨电车、10条无轨电车和82条公交线路。还有定线出租车运营。",
+
+        "夜间快车": "伊尔库茨克开通了一条特殊的夜间公交线路'夜间快车'（机场 – 火车站 – 机场）。票价为50卢布。从机场出发时间：00:05、
+
+02:15、03:22、04:40、06:00、22:55。",
+
+        "水上交通": "夏季，可以从加加林林荫大道的码头乘坐河上小艇游览安加拉河。'火箭'号和'日出'号轮船前往利斯特维扬卡港。还有前往佩
+
+夏纳亚湾、奥尔洪岛、乌斯季巴尔古津和北贝加尔斯克的航班。",
+
+        // ==================== 第10部分：教育 ====================
+        "伊尔库茨克国立大学": "伊尔库茨克国立大学（ISU）成立于1918年。地址：卡尔·马克思街1号。古典大学，西伯利亚最古老的大学之一。包括4
+
+个教育研究所和9个系、一所国际商学院和2个分校。科研活动由三个研究机构、一个天文台和一个植物园代表。该大学有800多名教师，18,000名学
+
+生。",
+
+        "伊尔库茨克国立研究技术大学": "伊尔库茨克国立研究技术大学（INRTU）成立于1930年，1993年获得大学地位。地址：莱蒙托夫街83号。由6
+
+个教育研究所、8个系和1个分校组成。有3000多名员工，30,000多名学生。",
+
+        "贝加尔国立大学": "贝加尔国立大学（BSU）专注于经济和法律。地址：列宁街11号。成立于1930年。由1个教育研究所和12个系组成，有4个分
+
+校。",
+
+        "伊尔库茨克国立医科大学": "伊尔库茨克国立医科大学（ISMU）成立于1930年。地址：红色起义街1号。由8个系组成。该大学有350名科学候选
+
+人和100名科学博士，4,000多名学生。",
+
+        "伊尔库茨克国立交通大学": "伊尔库茨克国立交通大学（IrGUPS）成立于1932年，前身为东西伯利亚交通工程师学院。地址：车尔尼雪夫斯基
+
+街15号。包括1个研究所和5个系，在东西伯利亚和乌兰巴托有11个分校。",
+
+        "伊尔库茨克国立农业大学": "以A.A.叶热夫斯基命名的伊尔库茨克国立农业大学成立于1934年，前身为伊尔库茨克农业研究所。由4个研究
+
+所和4个系组成，在赤塔有一个分校。",
+
+        "第二中学": "MAOU伊尔库茨克第二中学是伊尔库茨克领先的教育机构之一，位于大学小区85号。地址：664082，伊尔库茨克州，伊尔库茨克市
+
+，大学小区85号。电话：+7 (3952) 369060。电子邮箱：gimnasium2@inbox.ru。官方网站：gymn2.irkutsk.ru。校长：德米特里·瓦西里耶维奇·鲁布列夫
+
+斯基。成立日期：1997年9月27日（作为第41学校），1998年获得中学地位。学生人数：超过2000人。2017年，该中学被授予'联合国教科文组织联系学校'地
+
+位。",
+
+        "第一中学": "MBOU伊尔库茨克第一中学。地址：沃罗涅日街2号。电话：8 (3952) 307614。校长：叶卡捷琳娜·阿列克谢耶夫娜·斯塔尔采
+
+娃。",
+
+        "伊尔库茨克国立大学附属中学": "MAOU伊尔库茨克国立大学附属中学。地址：库尔恰托夫院士街13a号。电话：8 (3952) 41-05-35。校长：叶
+
+连娜·尤里耶夫娜·库兹米娜。",
+
+        "第三中学": "MBOU伊尔库茨克第三中学。地址：列宁格勒街75号。校长：安德烈·谢尔盖耶维奇·特罗申。",
+
+        "第十九学校": "MBOU伊尔库茨克深入学科学习学校第19号。地址：莱蒙托夫街279号。电话：8 (3952) 54-61-60。校长：斯韦特兰娜·格尔曼
+
+诺夫娜·博利舍恰波娃。",
+
+        "第五十五学校": "MBOU伊尔库茨克第55中学。地址：大学小区33号。电话：8 (3952) 36-83-20。校长：塔季扬娜·韦尼阿米诺夫娜·马什科
+
+娃。",
+
+        // ==================== 第11部分：文化与景点 ====================
+        "130号街区": "130号街区（伊尔库茨克自由村）是为2011年建城350周年创建的历史街区。位于十月区，在谢多夫街、科若夫街和7月3日街范
+
+围内，呈三角形。面积 — 0.06平方公里（约5.7公顷）。这里有经过修复的19世纪木屋，现在是博物馆、咖啡馆、餐馆和纪念品商店。主要景点：工艺庄园、'
+
+通往亚洲之窗'博物馆、热珐琅艺术工作室、'艺术与手工艺'画廊、'迪亚斯'艺术画廊、'诺圈'天文馆、斯佩希洛夫收藏餐厅。雕塑：巴布尔、刻有'伊尔库
+
+茨克 — 350年'的金属圆盘、柯基犬雕像。",
+
+        "莫斯科大门": "莫斯科凯旋门是伊尔库茨克的主要地标之一。建于1811-1813年，纪念亚历山大一世皇帝登基十周年。建筑师 — 雅科夫·阿列
+
+克谢耶维奇·克鲁格利科夫。风格 — 帝国风格、文艺复兴、罗马式。1928年，大门被拆除。2011年为伊尔库茨克350周年重建。高19米，宽16.5米。位于：伊
+
+尔库茨克下河滨8/1号。",
+
+        "亚历山大三世纪念碑": "亚历山大三世皇帝纪念碑是西伯利亚大铁路建成的象征。位于加加林林荫大道（安加拉河滨）。雕塑家 — 罗伯特·罗
+
+曼诺维奇·巴赫。1903年奠基，1908年隆重揭幕。1920年被拆除。2003年根据雕塑家阿尔伯特·谢拉菲莫维奇·查尔金的设计重建。雕像高5.5米，重4吨，
+
+整个纪念碑高11米。皇帝雕像身着西伯利亚哥萨克阿塔曼制服。基座上有叶尔马克·季莫费耶维奇、米哈伊尔·斯佩兰斯基和尼古拉·穆拉维约夫-阿穆尔
+
+斯基伯爵的青铜肖像。",
+
+        "斯帕斯卡亚教堂": "斯帕斯卡亚教堂是伊尔库茨克乃至整个东西伯利亚最古老的石制建筑。建于1706-1710年，位于1672年木制教堂的原址
+
+上。地址：苏赫巴托尔街2号。外立面装饰有壁画。在苏联时期，该教堂曾被用作仓库，甚至作为天文馆。",
+
+        "主显圣容大教堂": "主显圣容大教堂是西伯利亚巴洛克风格的杰作。建于1718-1746年。地址：下河滨2号（苏赫巴托尔街1A号）。装饰有多彩
+
+的瓷砖。是伊尔库茨克仅次于斯帕斯卡亚教堂的第二古老石制教堂。",
+
+        "兹纳缅斯基修道院": "兹纳缅斯基修道院是一座女修道院，建于1689年。地址：安加拉街14号。墓地内有十二月党人（谢尔盖·特鲁别茨科伊、
+
+谢尔盖·沃尔孔斯基）、白令探险队成员、十二月党人妻子叶卡捷琳娜·特鲁别茨卡娅和玛丽亚·沃尔孔斯卡娅的坟墓。伊尔库茨克的第一任主教 — 圣因诺
+
+肯季·伊尔库茨基的圣髑也保存在这里。",
+
+        "喀山教堂": "喀山教堂是一座带有亮蓝色穹顶的教堂，于1886年在俄罗斯-拜占庭风格下祝圣。地址：巴里卡德街34/1号。在苏联时期，这里
+
+曾是仓库、教育机构和纪念品作坊。80年代末，在教区居民的捐助下得以修复。",
+
+        "举荣圣架教堂": "举荣圣架教堂是伊尔库茨克巴洛克风格的最佳典范。建于1747-1760年。地址：谢多夫街1号。以其独特的砖砌和丰富的装饰
+
+而闻名。",
+
+        "波兰教堂": "波兰教堂（圣母升天教堂）是伊尔库茨克唯一的新哥特式建筑，建于1881-1885年。地址：苏赫巴托尔街1号。现在它是伊尔库茨克
+
+爱乐乐团的管风琴厅。",
+
+        "地方志博物馆": "以N.N.穆拉维约夫-阿穆尔斯基命名的伊尔库茨克州地方志博物馆是西伯利亚最古老的博物馆，成立于1782年12月3日。地
+
+址：卡尔·马克思街13号。博物馆建筑（1882-1883年）采用摩尔风格建造，带有圆形角塔。藏品包括30多万件该地区历史、民族学、考古学展品。",
+
+        "艺术博物馆": "以V.P.苏卡乔夫命名的伊尔库茨克州艺术博物馆是乌拉尔山脉以外最大的艺术收藏。地址：列宁街5号。收藏的核心是市长安
+
+东·普拉托诺维奇·苏卡乔夫在19世纪末收集的画廊。一个分馆是苏卡乔夫庄园（十二月事件街112号）。",
+
+        "十二月党人博物馆": "十二月党人博物馆包括两个故居博物馆：S.G.沃尔孔斯基公爵故居博物馆（沃尔孔斯基巷10号，建于1838年）和S.P.特
+
+鲁别茨科伊公爵故居博物馆（捷尔任斯基街64号）。展览讲述十二月党人在流放中的生活、日常生活、家庭以及对伊尔库茨克文化和教育的贡献。",
+
+        "安加拉号破冰船": "安加拉号破冰船博物馆是世界上最古老的幸存破冰船之一。1900年7月25日下水。地址：太阳小区，朱可夫元帅大街36a号
+
+。这艘破冰船本应为'贝加尔'号渡轮破冰。现在是一个互动式博物馆。",
+
+        "布朗施泰因画廊": "V.布朗施泰因画廊是一家私人画廊，成立于1998年。地址：十月革命街3号。收藏了西伯利亚大师的绘画和雕塑作品。收藏
+
+有1500多件艺术品。",
+
+        "塔尔茨博物馆": "塔尔茨建筑与民族志博物馆位于贝加尔公路47公里处。一个独特的露天博物馆，收藏了从伊尔库茨克水电站淹没区迁移来
+
+的17-20世纪木制建筑古迹。",
+
+        "话剧院": "以N.P.奥赫洛普科夫命名的伊尔库茨克模范话剧院是俄罗斯最古老的剧院之一，成立于1850年。剧院建筑于1897年根据圣彼得堡
+
+建筑师维克托·施勒特的设计以新古典主义风格建造。地址：卡尔·马克思街14号。",
+
+        "音乐剧院": "以N.M.扎古尔斯基命名的伊尔库茨克州音乐剧院。地址：谢多夫街29号。演出：轻歌剧、音乐剧、芭蕾舞。",
+
+        "木偶剧院": "伊尔库茨克州木偶剧院'阿伊斯乔诺克'。地址：贝加尔街32号。成立于1935年。",
+
+        "青年剧院": "以A.万皮洛夫命名的伊尔库茨克州青年观众剧院。地址：列宁街23号。",
+
+        "马戏团": "伊尔库茨克国家马戏团。地址：无产阶级街15号。建于1964年。西伯利亚和远东最大的马戏场。",
+
+        "爱乐乐团": "伊尔库茨克州爱乐乐团。地址：捷尔任斯基街2号。音乐厅，管风琴厅（在波兰教堂内）。",
+
+        "天文馆": "伊尔库茨克'诺圈'天文馆于2013年开放。地址：谢多夫街30号。直径9米的巨大屏幕放映关于太空的全穹顶电影。天文台可以通过
+
+望远镜观测星星。",
+
+        "实验博物馆": "互动式博物馆'实验博物馆'是一个科普娱乐中心。地址：莱蒙托夫街277号。可以用手触摸的科学实验。",
+
+        // ==================== 第12部分：街道 ====================
+        "卡尔·马克思大街": "卡尔·马克思大街是伊尔库茨克的主要街道，长约3公里。从基洛夫广场开始，到火车站结束。1879年大火后用石制建筑
+
+建造。这里有地方志博物馆（13号）、话剧院（14号）、万皮洛夫纪念碑。",
+
+        "列宁街": "列宁街是伊尔库茨克的中心街道之一。从安加拉河滨延伸到奇卡洛夫街。这里有：艺术博物馆（5号）、伊尔库茨克国立大学（1号）、
+
+列宁纪念碑。",
+
+        "苏赫巴托尔街": "苏赫巴托尔街是伊尔库茨克最古老的街道之一。这里有：斯帕斯卡亚教堂（2号）、主显圣容大教堂（1A号）、波兰教堂（1
+
+号）。",
+
+        "加加林林荫大道": "加加林林荫大道是安加拉河的河滨，长2.3公里。这里有：莫斯科凯旋门、亚历山大三世纪念碑、长明火、安加拉号破冰船
+
+、白宫（前总督官邸）。",
+
+        "乌里茨基街": "乌里茨基街是伊尔库茨克的主要步行街。这里有商店、咖啡馆、餐馆和历史建筑。是市民和游客最喜爱的散步地点。",
+
+        "莱蒙托夫街": "莱蒙托夫街位于斯维尔德洛夫斯克区。这里有：第19学校（279号）、伊尔库茨克国立研究技术大学（83号）。",
+
+        "贝加尔街": "贝加尔街是伊尔库茨克的主要干道之一。贯穿斯维尔德洛夫斯克区。",
+
+        // ==================== 第13部分：河滨 ====================
+        "安加拉河滨": "安加拉河滨是城市的主要散步区，由三部分组成：加加林林荫大道（2.3公里）、下河滨（900米，城市最古老的街道）、采索夫斯
+
+卡亚河滨（北部延伸）。这里有莫斯科大门、亚历山大三世纪念碑、长明火、安加拉号破冰船、斯帕斯卡亚教堂、主显圣容大教堂、雅科夫·波哈博夫纪念碑
+
+、圣彼得和费夫罗尼亚纪念碑。",
+
+        "下河滨": "下河滨是伊尔库茨克最古老的街道，始于17世纪末。分为两层：上层 — 车道，下层 — 带观景台的人行区。这里有莫斯科凯旋门、
+
+雅科夫·波哈博夫纪念碑、斯帕斯卡亚教堂、主显圣容大教堂、长明火、神学院大楼。",
+
+        "采索夫斯卡亚河滨": "采索夫斯卡亚河滨位于历史中心北部，从格拉兹科夫斯基桥开始。因1910年在此建成的伊尔库茨克中央电站（TsES）而
+
+得名。第五集团军街2号的前盖杜克女子预科学校大楼现为伊尔库茨克州文化遗产保护局所在地。",
+
+        // ==================== 第14部分：公园和广场 ====================
+        "基洛夫广场": "基洛夫广场是城市的主要广场。这里有：市政府大楼、长明火、列宁纪念碑、喷泉。步行到河滨只需5分钟。",
+
+        "青年岛": "青年岛是1960年代规划的公园休闲区。通过小桥与城市相连。夏季有海滩、船租、游乐设施。冬季有溜冰场。岛上有'贝加尔海豹与
+
+幼崽'雕塑。",
+
+        "科尼岛": "科尼岛通过人行桥与青年岛相连。其名称来源于曾在此地的养马场。游乐设施：摩天轮、极限游乐设施、射击场。夏季有咖啡馆和脚
+
+踏船租赁，冬季有溜冰场和滑雪道。",
+
+        "卡亚树林": "卡亚树林是伊尔库茨克的一片残遗森林公园。已有200多年历史。是城市特别自然保护区之一。这里有可以手喂的松鼠。",
+
+        "植物园": "伊尔库茨克国立大学植物园。地址：科利佐夫街93号。独特的植物收藏，联邦特别自然保护区。",
+
+        // ==================== 第15部分：纪念碑 ====================
+        "波哈博夫纪念碑": "雅科夫·波哈博夫纪念碑 — 伊尔库茨克奠基者。2011年为建城350周年在下安加拉河滨设立。雕塑家 — 米哈伊尔·佩列
+
+亚斯拉韦茨，建筑师 — 尤里·沃洛乔克。6米高的青铜雕塑。",
+
+        "高尔察克纪念碑": "亚历山大·瓦西里耶维奇·高尔察克海军上将纪念碑于2004年11月4日揭幕，纪念海军上将诞辰130周年。地址：安加拉街
+
+14号（兹纳缅斯基修道院附近）。作者 — 俄罗斯人民艺术家维亚切斯拉夫·米哈伊洛维奇·克雷科夫。",
+
+        "万皮洛夫纪念碑": "亚历山大·万皮洛夫纪念碑于2003年在话剧院附近的广场上建立，地址：卡尔·马克思街14号。伊尔库茨克第一座剧作家
+
+纪念碑。",
+
+        "盖达伊纪念碑": "列昂尼德·盖达伊及其电影英雄（懦夫、傻瓜和好汉）纪念碑矗立在劳动广场，马戏团前，地址：无产阶级街15号。2012年揭
+
+幕。",
+
+        "巴布尔纪念碑": "伊尔库茨克巴布尔雕塑位于130号街区的7月3日街。巴布尔是一种神话生物（乌苏里虎），有蹼爪、海狸尾巴，嘴里叼着紫貂 
+
+— 出现在伊尔库茨克的盾徽上。",
+
+        "长明火": "长明火和'永恒荣耀'纪念馆纪念在伟大卫国战争中牺牲的伊尔库茨克士兵。1975年5月9日揭幕。位于列宁街和下河滨交叉口。火
+
+焰取自克里姆林宫墙下无名烈士墓的火种。",
+
+        "彼得和费夫罗尼亚纪念碑": "圣彼得和费夫罗尼亚纪念碑 — 家庭和婚姻的守护者。2011年在斯帕斯卡亚教堂旁的下河滨建立。",
+
+        "游客纪念碑": "游客纪念碑位于卡尔·马克思大街。一个旅行者的集体形象，望向'大饭店'的方向。",
+
+        "柯基犬雕塑": "柯基犬雕塑位于130号街区，靠近刻有'伊尔库茨克 — 350年'的金属圆盘。好运的象征。",
+
+        // ==================== 第16部分：大学小区 ====================
+        "大学小区": "大学小区位于伊尔库茨克斯维尔德洛夫斯克区。始建于1988年（第一批房屋）。人口 — 超过20,000人。独特之处在于它是由伊
+
+尔库茨克大学的教授和教职工建造的。这里有第二中学、第55中学、幼儿园、波列维赫家庭人文中心-图书馆、带人造冰的市立室内溜冰场。主要公共空间
+
+是长达峡谷，自2019年起一直在进行改善。",
+
+        // ==================== 第17部分：购物中心 ====================
+        "共青团": "共青团购物娱乐中心是伊尔库茨克最大的购物娱乐中心之一。地址：上河滨10号。营业时间：每天10:00–22:00。",
+
+        "时尚街区": "时尚街区购物娱乐中心是市中心的高级综合体，毗邻130号街区。地址：7月3日街25号。营业时间：每天10:00–22:00。",
+
+        "白银商城": "白银商城购物娱乐中心是伊尔库茨克最大的购物娱乐中心之一。地址：谢尔盖耶夫街3/5号。营业时间：每天10:00–22:00，'莲
+
+塔'大卖场：09:00–00:00。",
+
+        "明亮商城": "明亮商城购物娱乐中心是一个现代化综合体，位于十月区的希希洛夫斯基岛，安加拉河滨。地址：上河滨10号。营业时间：每天
+
+10:00–22:00。",
+
+        "锡尼吉里": "锡尼吉里购物中心是一栋4层建筑，位于斯维尔德洛夫斯克区。地址：乌兰巴托街16号。营业时间：每天10:00–21:00。",
+
+        // ==================== 第18部分：贝加尔湖 ====================
+        "贝加尔湖": "贝加尔湖是地球上最深的湖泊（1,642米）。位于伊尔库茨克约66公里处。表面积 — 31,722平方公里，水量 — 23,615立方公里（
+
+占世界淡水储量的20%）。年龄 — 25-30百万年。长636公里，宽20至79.4公里。336-544条河流注入贝加尔湖，只有一条流出 — 安加拉河。湖上有27个岛
+
+屿，最大的是奥尔洪岛（730平方公里）。贝加尔湖是联合国教科文组织世界遗产。",
+
+        "利斯特维扬卡": "利斯特维扬卡是伊尔库茨克附近贝加尔湖上最著名、最近的村庄（70公里）。始建于18世纪。主要景点：贝加尔湖湖泊博物馆
+
+、海豹馆、切尔斯基石（观景台、缆车）、奥木尔鱼市场。大贝加尔湖小径从这里开始。",
+
+        "奥尔洪岛": "奥尔洪岛是贝加尔湖上最大的岛屿。面积 — 730平方公里，长72公里，宽达15公里。最高点 — 日马山（1,274米）。人口 — 约
+
+1,744-2,000人，主要定居点 — 胡日尔。主要景点：布尔汗角（萨满岩） — 亚洲九大圣地之一，霍博伊角（北端），萨甘-胡顺角（三兄弟），沙拉努尔湖（咸
+
+水，有治疗作用的泥浆），奥戈伊岛（佛教启蒙佛塔）。",
+
+        "索博利纳亚": "索博利纳亚山滑雪胜地是东西伯利亚的主要滑雪中心。位于贝加尔斯克，距伊尔库茨克150公里。高差 — 500米（海拔900至
+
+1,400米）。12条认证雪道，总长超过15公里。滑雪季节 — 11月至次年5月。",
+
+        "奥木尔鱼": "奥木尔鱼是贝加尔湖特有的鱼，主要商业鱼种。占年捕捞量的2/3。最美味的是热熏。",
+
+        "贝加尔海豹": "贝加尔海豹是世界上唯一的淡水鳍足类动物。贝加尔湖特有。以胎生贝湖鱼和杜父鱼为食。被列入红皮书。",
+
+        "胎生贝湖鱼": "胎生贝湖鱼是贝加尔湖特有的独特鱼类。半透明，粉红色，几乎一半由脂肪组成。胎生（不产卵，而是生下活的幼体）。没有鳞
+
+片。人类不食用。",
+
+        // ==================== 第19部分：作家和作者 ====================
+        "拉斯普京": "瓦连京·格里戈里耶维奇·拉斯普京（1937-2015）是俄罗斯作家，'乡村散文'的主要代表之一。出生于伊尔库茨克州乌斯季乌达
+
+区的阿塔兰卡村。主要作品：'为玛丽亚的钱'、'最后的期限'、'活着并记住'、'告别马焦拉'、'法语课'。",
+
+        "万皮洛夫": "亚历山大·瓦连京诺维奇·万皮洛夫（1937-1972）是杰出的剧作家。出生于伊尔库茨克州库图利克。主要戏剧：'六月的告别'、'
+
+长子'、'打野鸭'、'去年夏天在丘利姆斯克'、'省城轶事'。1972年在贝加尔湖遇难。",
+
+        "盖达伊": "列昂尼德·约维奇·盖达伊（1923-1993）是电影导演，苏联人民艺术家。出生于伊尔库茨克。喜剧'Y行动'、'高加索女俘虏'、'钻石
+
+手臂'、'伊凡·瓦西里耶维奇改行'的导演。",
+
+        "马祖耶夫": "丹尼斯·列昂尼多维奇·马祖耶夫（生于1975年）是钢琴大师，俄罗斯人民艺术家。出生于伊尔库茨克。'贝加尔湖上的明星'音乐
+
+节的创始人。",
+
+        "谢尔盖耶夫": "马克·达维多维奇·谢尔盖耶夫（1926-2009）是诗人、散文家，伊尔库茨克市歌'亲爱的伊尔库茨克 — 大地中央'的作者。",
+
+        "阿夫杰耶娃": "叶卡捷琳娜·阿列克谢耶夫娜·阿夫杰耶娃-波列瓦娅（1789-1865）是伊尔库茨克第一位女作家，家政和烹饪书籍作者，以及西
+
+伯利亚生活回忆录作者。",
+
+        "卡拉什尼科夫": "伊万·季莫费耶维奇·卡拉什尼科夫（1797-1863）是第一部西伯利亚小说'商人女儿若洛博娃'的作者。",
+
+        // ==================== 第20部分：动植物 ====================
+        "植物": "伊尔库茨克州的植物区系包括2,295种和亚种维管植物。药用植物 — 约600种。森林覆盖率 — 80.4%。总木材储量 — 87.9-90亿立
+
+方米（占俄罗斯储量的12%）。主要成林树种：落叶松、松树、雪松、云杉、冷杉。草原：普里安加尔斯卡亚、库丁斯卡亚、巴扬达耶夫斯卡亚、曼祖尔斯卡亚、
+
+奥尔洪斯卡亚。",
+
+        "动物": "该地区野生动物包括68-75种哺乳动物、300-322种鸟类、约60-65种鱼类。商业物种：驼鹿、马鹿、狍子、麝、棕熊、狼、猞猁、紫貂、松
+
+鼠、麝鼠。贝加尔湖有50种鱼类，包括特有物种 — 奥木尔鱼、胎生贝湖鱼、贝加尔鲟鱼，以及贝加尔海豹。",
+
+        "麝": "麝是世界上最小的鹿。雄性有长长的弯曲獠牙从下唇突出。獠牙用于与对手的锦标赛式争斗。",
+
+        "红皮书": "在伊尔库茨克州，有137种动物需要特别保护，其中68种被列入俄罗斯红皮书。其中包括：雪豹（伊尔比斯）、红狼、西伯利亚鲟鱼、
+
+远东溪七鳃鳗。",
+
+        // ==================== 第21部分：美食 ====================
+        "布兹": "布兹（波兹）是布里亚特肉包，蒸制而成。用手吃：先咬开面团，喝掉汤汁，然后吃肉。",
+
+        "刨冻鱼肉": "刨冻鱼肉是一种传统的西伯利亚菜肴：将新鲜冷冻的鱼（奥木尔鱼、奇尔鱼、穆克孙鱼）切成薄片，用盐和胡椒食用。",
+
+        // ==================== 第22部分：有趣的事实 ====================
+        "有趣的事实": "1. 伊尔库茨克被称为'东方巴黎'、'西伯利亚彼得堡'和'西伯利亚雅典'。2. 该市是智利蓬塔阿雷纳斯的对跖点。3. 伊尔
+
+库茨克每年有高达318个晴天 — 比索契还多。4. 冬季安加拉河在市区不结冰。5. 伊尔库茨克的自来水是贝加尔湖水，接近蒸馏水。6. 伊尔库茨克有
+
+500多处木制建筑古迹。7. 地方志博物馆是西伯利亚最古老的博物馆（1782年）。8. 安加拉号破冰船比'泰坦尼克号'更古老（1900年）。9. 伊尔库茨克有
+
+70多条街道以作家命名。10. 国际机场在城市范围内。",
+
+        // ==================== 第23部分：旅游路线 ====================
+        "绿线": "'绿线'是贯穿伊尔库茨克中心的步行旅游路线。涂在人行道上的绿漆引导到30个主要景点。路线从下河滨的莫斯科大门开始，在130
+
+号街区结束。全长3-4公里，步行时间2-3小时。",
+
+        "一日路线": "一日行程：早晨 — 安加拉河滨（莫斯科大门、亚历山大三世纪念碑、斯帕斯卡亚教堂、主显圣容大教堂、地方志博物馆）。白天 — 
+
+130号街区（伊尔库茨克自由村）：博物馆、咖啡馆、纪念品。晚上 — 乌里茨基步行街，在话剧院看演出或在波兰教堂听管风琴音乐会。",
+
+        "儿童路线": "带儿童去哪里：伊尔库茨克'诺圈'天文馆（谢多夫街30号）、互动式博物馆'实验博物馆'（莱蒙托夫街277号）、木偶剧院'阿伊斯
+
+乔诺克'（贝加尔街32号）、青年岛和科尼岛（游乐设施）、利斯特维扬卡的海豹馆、塔尔茨博物馆。",
+
+        // ==================== 第24部分：实用电话 ====================
+        "电话号码": "统一紧急服务：112，警察：102，救护车：103，伊尔库茨克机场：+7 (3952) 266-666，火车站：+7 (3952) 63-82-53，汽车站：
+
++7 (3952) 20-10-99，伊尔库茨克教育局：8 (3952) 52-02-02，伊尔库茨克州教育部：8 (3952) 24-22-12。",
+    }
+};
+
+// 在HTML中使用
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = fullIrkutskKnowledge;
+}
         };
 
+        // Выбор базы в зависимости от языка
+        function getCurrentKnowledgeBase() {
+            switch(currentLanguage) {
+                case 'en': return fullIrkutskKnowledge.en;
+                case 'zh': return fullIrkutskKnowledge.zh;
+                default: return fullIrkutskKnowledge.ru;
+            }
+        }
+        
+        // Счетчик для циклического выбора разных вариантов ответов
+        let irkutskCounter = 0;
+        
+        // Функция поиска ответа в базе знаний
+        function findAnswer(question) {
+            const q = question.toLowerCase().trim();
+            const kb = getCurrentKnowledgeBase();
+            
+            if (!q) return null;
+            
+            // Проверка на общие запросы об Иркутске
+            if (q === 'иркутск' || q === 'irkutsk' || q === '伊尔库茨克' || 
+                q === 'иркутске' || q === 'об иркутске' || q === 'про иркутск' ||
+                q === 'еще об иркутске') {
+                const answer = kb["иркутск"] || kb["irkutsk"] || kb["伊尔库茨克"];
+                if (answer && typeof answer === 'string') return answer;
+                return "Иркутск – город в Восточной Сибири, основан в 1661 году.";
+            }
+            
+            // Проверка на приветствия
+            if (q.includes('привет') || q.includes('здравствуй') || q.includes('здравствуйте') || 
+                q.includes('hello') || q.includes('hi') || q.includes('你好')) {
+                return "Привет! Я NeuroIrk – ваш умный помощник по Иркутску. Чем могу помочь?";
+            }
+            
+            // Проверка на "как дела"
+            if (q.includes('как дела') || q.includes('how are you') || q.includes('怎么样')) {
+                return "У меня всё отлично! Готов отвечать на ваши вопросы об Иркутске.";
+            }
+            
+            // Проверка на "что делаешь"
+            if (q.includes('что делаешь') || q.includes('what are you doing')) {
+                return "Отвечаю на вопросы об Иркутске! Спрашивайте о достопримечательностях, школах, улицах, истории города.";
+            }
+            
+            // Проверка на "спасибо"
+            if (q.includes('спасибо') || q.includes('thanks') || q.includes('谢谢')) {
+                return "Пожалуйста! Обращайтесь ещё.";
+            }
+            
+            // Проверка на "пока"
+            if (q.includes('пока') || q.includes('до свидания') || q.includes('goodbye') || q.includes('再见')) {
+                return "До свидания! Буду ждать новых вопросов об Иркутске.";
+            }
+            
+            // Поиск по ключевым словам
+            for (let key in kb) {
+                if (typeof kb[key] === 'string' && q.includes(key.toLowerCase())) {
+                    return kb[key];
+                }
+            }
+            
+            return null;
+        }
+        
         // ========== НАСТРОЙКИ ==========
         let currentLanguage = 'ru';
         let currentTheme = 'light';
@@ -1057,31 +3233,10 @@
         let activeDeleteMenu = null;
 
         const texts = {
-            ru: { newChat: 'Новый чат', placeholder: 'Задайте вопрос...', today: 'Сегодня', yesterday: 'Вчера', daysAgo: 'дней назад', welcome: 'Привет! Я NeuroIrk – умный помощник. Могу отвечать на любые вопросы, а также расскажу об Иркутске!', deleteConfirm: 'Удалить чат?', yes: 'Да', no: 'Нет' },
-            en: { newChat: 'New chat', placeholder: 'Ask a question...', today: 'Today', yesterday: 'Yesterday', daysAgo: 'days ago', welcome: 'Hi! I am NeuroIrk – smart assistant. I can answer any questions, and also tell you about Irkutsk!', deleteConfirm: 'Delete chat?', yes: 'Yes', no: 'No' },
-            zh: { newChat: '新聊天', placeholder: '提问...', today: '今天', yesterday: '昨天', daysAgo: '天前', welcome: '嗨！我是NeuroIrk – 智能助手。我可以回答任何问题，也可以告诉你关于伊尔库茨克的信息！', deleteConfirm: '删除对话？', yes: '是', no: '否' }
+            ru: { newChat: 'Новый чат', placeholder: 'Задайте вопрос...', today: 'Сегодня', yesterday: 'Вчера', daysAgo: 'дней назад', welcome: 'Привет! Я NeuroIrk – умный помощник по Иркутску. Спрашивайте о достопримечательностях, школах, улицах, истории города!', deleteConfirm: 'Удалить чат?', yes: 'Да', no: 'Нет' },
+            en: { newChat: 'New chat', placeholder: 'Ask a question...', today: 'Today', yesterday: 'Yesterday', daysAgo: 'days ago', welcome: 'Hi! I am NeuroIrk – smart assistant about Irkutsk. Ask about sights, schools, streets, history!', deleteConfirm: 'Delete chat?', yes: 'Yes', no: 'No' },
+            zh: { newChat: '新聊天', placeholder: '提问...', today: '今天', yesterday: '昨天', daysAgo: '天前', welcome: '嗨！我是NeuroIrk – 伊尔库茨克智能助手。询问景点、学校、街道、历史！', deleteConfirm: '删除对话？', yes: '是', no: '否' }
         };
-
-        // Ключевые слова для определения вопросов об Иркутске
-        const irkutskKeywords = [
-            'иркутск', 'irkutsk', '伊尔库茨克', 'гимназия', 'gymnasium', '中学', 'школа', 'school', '学校',
-            'директор', 'director', '校长', 'улица', 'street', '街', 'маркса', 'marx', '马克思',
-            'ленина', 'lenin', '列宁', 'лермонтова', 'lermontov', '莱蒙托夫', 'гагарина', 'gagarin', '加加林',
-            'памятник', 'monument', '纪念碑', 'музей', 'museum', '博物馆', 'байкал', 'baikal', '贝加尔湖',
-            'декабристы', 'decembrists', '十二月党人', 'спасская', 'spasskaya', '斯帕斯卡亚',
-            'богоявленский', 'epiphany', '主显圣容', 'знаменский', 'znamensky', '兹纳缅斯基',
-            '130', 'ворота', 'gates', '凯旋门', 'набережная', 'embankment', '河滨', 'история', 'history', '历史',
-            '35', '19', '55', '64', '2', '3', '4', '5', '6', '18', '24', '28', '29', '30', '34', '36', '46', '63', '71', '75', '77', '80',
-            'куда сходить', 'where to go', '去哪里', 'что посмотреть', 'what to see', '看什么',
-            'где погулять', 'where to walk', '哪里散步', 'достопримечательности', 'sights', '景点'
-        ];
-
-        // Сборка секретного токена из частей
-        function getSecretToken() {
-            const container = document.getElementById('hidden-seed');
-            const parts = container.children;
-            return parts[0].getAttribute('data-s1') + parts[1].getAttribute('data-s2');
-        }
 
         // Форматирование даты
         function formatDate(date) {
@@ -1230,205 +3385,6 @@
             div.scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Проверка, относится ли вопрос к Иркутску
-        function isAboutIrkutsk(question) {
-            const q = question.toLowerCase();
-            return irkutskKeywords.some(keyword => q.includes(keyword.toLowerCase()));
-        }
-
-        // Получение контекста об Иркутске для вопроса
-        function getIrkutskContext(question) {
-            const q = question.toLowerCase();
-            const langData = irkutskKnowledge[currentLanguage] || irkutskKnowledge.ru;
-            
-            // Приоритетные проверки для конкретных запросов
-            
-            // Если спрашивают просто "иркутск" - даем общую информацию
-            if (q === 'иркутск' || q === 'irkutsk' || q === '伊尔库茨克' || q === 'иркутске' || q === 'об иркутске') {
-                return langData["иркутск"] || "Иркутск – город в Восточной Сибири, основан в 1661 году.";
-            }
-            
-            // Куда сходить / что посмотреть
-            if (q.includes('куда сходить') || q.includes('where to go') || q.includes('去哪里') || 
-                q.includes('что посмотреть') || q.includes('what to see') || q.includes('看什么')) {
-                return langData["куда сходить"] || langData["where to go"] || langData["去哪里"] || "В Иркутске много интересных мест...";
-            }
-            
-            // Где погулять
-            if (q.includes('где погулять') || q.includes('where to walk') || q.includes('哪里散步')) {
-                return langData["где погулять"] || langData["where to walk"] || langData["哪里散步"] || "Лучшие места для прогулок в Иркутске...";
-            }
-            
-            // Список всех школ
-            if (q.includes('все школы') || q.includes('all schools') || q.includes('所有学校') || 
-                (q.includes('школ') && q.includes('список'))) {
-                return langData["все школы"] || "Вот список школ Иркутска...";
-            }
-            
-            // Школа 35
-            if (q.includes('35') && (q.includes('школ') || q.includes('school'))) {
-                return langData["школа 35"] || "Средняя общеобразовательная школа №35 находится по адресу: микрорайон Первомайский, 57.";
-            }
-            
-            // Школа 19
-            if (q.includes('19') && (q.includes('школ') || q.includes('school'))) {
-                return langData["школа 19"] || "Школа №19 находится по адресу: улица Лермонтова, 279.";
-            }
-            
-            // Школа 55
-            if (q.includes('55') && (q.includes('школ') || q.includes('school'))) {
-                return langData["школа 55"] || "Школа №55 находится по адресу: микрорайон Университетский, 33.";
-            }
-            
-            // Школа 64
-            if (q.includes('64') && (q.includes('школ') || q.includes('school'))) {
-                return langData["школа 64"] || "Школа №64 находится по адресу: улица Гидростроителей, 6.";
-            }
-            
-            // Директор гимназии 2
-            if ((q.includes('директор') || q.includes('director')) && (q.includes('гимназия 2') || q.includes('gymnasium 2'))) {
-                return langData["директор гимназии 2"] || "Директор гимназии №2 — Рублевский Дмитрий Васильевич.";
-            }
-            
-            // Гимназия 2
-            if (q.includes('гимназия 2') || q.includes('gymnasium 2')) {
-                return langData["гимназия 2"] || "МАОУ г. Иркутска гимназия №2 - микрорайон Университетский, 85.";
-            }
-            
-            // Улица Карла Маркса
-            if (q.includes('карла маркса') || q.includes('karl marx')) {
-                return langData["улица карла маркса"] || "Улица Карла Маркса — главная улица Иркутска.";
-            }
-            
-            // Улица Ленина
-            if (q.includes('ленина') && !q.includes('памятник') && !q.includes('monument')) {
-                return langData["улица ленина"] || "Улица Ленина — одна из центральных улиц Иркутска.";
-            }
-            
-            // Бульвар Гагарина
-            if (q.includes('гагарина') || q.includes('gagarin')) {
-                return langData["бульвар гагарина"] || "Бульвар Гагарина — набережная реки Ангары.";
-            }
-            
-            // Спасская церковь
-            if (q.includes('спасская') || q.includes('spasskaya')) {
-                return langData["спасская церковь"] || "Спасская церковь находится по адресу: улица Сухэ-Батора, 2.";
-            }
-            
-            // Богоявленский собор
-            if (q.includes('богоявленский') || q.includes('epiphany')) {
-                return langData["богоявленский собор"] || "Богоявленский собор находится по адресу: улица Сухэ-Батора, 1А.";
-            }
-            
-            // Знаменский монастырь
-            if (q.includes('знаменский') || q.includes('znamensky')) {
-                return langData["знаменский монастырь"] || "Знаменский монастырь находится по адресу: улица Ангарская, 14.";
-            }
-            
-            // 130 квартал
-            if (q.includes('130') || q.includes('квартал') || q.includes('sloboda')) {
-                return langData["130 квартал"] || "130-й квартал (Иркутская слобода) — исторический район в центре города.";
-            }
-            
-            // Набережная Ангары
-            if (q.includes('набережная') || q.includes('embankment')) {
-                return langData["набережная ангары"] || "Набережная реки Ангары находится вдоль бульвара Гагарина.";
-            }
-            
-            // Краеведческий музей
-            if (q.includes('краеведческий') || q.includes('local lore')) {
-                return langData["краеведческий музей"] || "Краеведческий музей находится по адресу: улица Карла Маркса, 13.";
-            }
-            
-            // Художественный музей
-            if (q.includes('художественный') || q.includes('art museum')) {
-                return langData["художественный музей"] || "Художественный музей находится по адресу: улица Ленина, 5.";
-            }
-            
-            // Дом-музей Волконского
-            if (q.includes('волконского') || q.includes('volkonsky')) {
-                return langData["дом музей волконского"] || "Дом-музей Волконского находится по адресу: переулок Волконского, 10.";
-            }
-            
-            // Дом-музей Трубецких
-            if (q.includes('трубецких') || q.includes('trubetskoy')) {
-                return langData["дом музей трубецких"] || "Дом-музей Трубецких находится по адресу: улица Дзержинского, 64.";
-            }
-            
-            // Ледокол Ангара
-            if (q.includes('ледокол') || q.includes('icebreaker')) {
-                return langData["ледокол ангара"] || "Ледокол «Ангара» находится у микрорайона Солнечный.";
-            }
-            
-            // Байкал
-            if (q.includes('байкал') || q.includes('baikal')) {
-                return langData["байкал"] || "Озеро Байкал находится в 66 км от Иркутска.";
-            }
-            
-            // Декабристы
-            if (q.includes('декабристы') || q.includes('decembrists')) {
-                return langData["декабристы"] || "В Иркутске жили декабристы: Трубецкой и Волконский.";
-            }
-            
-            // Поиск по ключам
-            for (let key in langData) {
-                if (q.includes(key.toLowerCase())) {
-                    return langData[key];
-                }
-            }
-            
-            return null; // Возвращаем null, если ничего не найдено по Иркутску
-        }
-
-        // Основная функция получения ответа
-        async function getAnswer(question) {
-            const secret = getSecretToken();
-            
-            // Проверка на приветствие
-            const q = question.toLowerCase().trim();
-            const greetings = ['привет', 'здравствуй', 'здравствуйте', 'hello', 'hi', '你好'];
-            if (greetings.some(g => q === g || q.startsWith(g + ' ') || q.endsWith(' ' + g) || q.includes(' ' + g + ' '))) {
-                return texts[currentLanguage].welcome;
-            }
-            
-            // Проверяем, есть ли информация в базе знаний об Иркутске
-            if (isAboutIrkutsk(question)) {
-                const context = getIrkutskContext(question);
-                if (context) {
-                    return context;
-                }
-            }
-            
-            // Если вопрос не об Иркутске или информации нет, используем нейросеть
-            try {
-                const response = await fetch('https://litellm.tokengate.ru/v1/chat/completions', {
-                    method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${secret}`,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        model: 'gpt-3.5-turbo',
-                        messages: [
-                            { role: 'system', content: 'Ты умный ассистент. Отвечай на вопросы чётко, по существу, не уходя в сторону. Ответ должен быть полезным и информативным.' },
-                            { role: 'user', content: question }
-                        ],
-                        temperature: 0.7,
-                        max_tokens: 800
-                    })
-                });
-                
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                const data = await response.json();
-                return data.choices[0].message.content;
-            } catch (error) {
-                console.error('API Error:', error);
-                
-                // Если нейросеть не работает, даем вежливый ответ
-                return "Извините, возникла проблема с подключением к нейросети. Пожалуйста, попробуйте позже или задайте вопрос об Иркутске.";
-            }
-        }
-
         async function sendMessage() {
             const input = document.getElementById('userInput');
             const question = input.value.trim();
@@ -1456,7 +3412,16 @@
             document.getElementById('chatContainer').appendChild(loadingDiv);
             loadingDiv.scrollIntoView({ behavior: 'smooth' });
 
-            const answer = await getAnswer(question);
+            let answer = findAnswer(question);
+            
+            if (!answer) {
+                const unknownResponses = {
+                    ru: "Извините, я не знаю ответа на этот вопрос. Я могу рассказать только об Иркутске: о его истории, достопримечательностях, школах, улицах. Попробуйте спросить что-то конкретное об Иркутске.",
+                    en: "Sorry, I don't know the answer to this question. I can only tell about Irkutsk: its history, sights, schools, streets. Try to ask something specific about Irkutsk.",
+                    zh: "对不起，我不知道这个问题的答案。我只能告诉你关于伊尔库茨克的信息：它的历史、景点、学校、街道。请询问一些关于伊尔库茨克的具体问题。"
+                };
+                answer = unknownResponses[currentLanguage] || unknownResponses.ru;
+            }
             
             loadingDiv.remove();
             addMessage(answer, false);
